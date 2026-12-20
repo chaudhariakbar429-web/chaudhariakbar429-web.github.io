@@ -1,0 +1,54 @@
+<!doctype html>
+<!--
+  A.M.C KHATABOOK (AMC Khata Book)
+  Copyright © 2026 CHAUDHARI AKBARALI MAHAMMADBHAI. All rights reserved.
+  Proprietary and confidential. Unauthorized copying, modification,
+  distribution, or reverse-engineering is strictly prohibited.
+  Contact: chaudhariakbar429@gmail.com | 9724633253
+-->
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta
+      name="description"
+      content="A.M.C KHATABOOK - track daily expenses, monthly budget, and category spending in English, Hindi, or Gujarati. Secure cloud sync with your own account."
+    />
+    <meta name="author" content="CHAUDHARI AKBARALI MAHAMMADBHAI" />
+    <meta
+      name="copyright"
+      content="Copyright © 2026 CHAUDHARI AKBARALI MAHAMMADBHAI. All rights reserved."
+    />
+    <meta name="license" content="UNLICENSED — Proprietary and confidential" />
+    <meta
+      name="rights"
+      content="Unauthorized copying, modification, distribution, or reverse-engineering is strictly prohibited."
+    />
+    <meta name="theme-color" content="#070B10" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>A.M.C KHATABOOK</title>
+
+    <script>
+      // Apply the saved theme before first paint to avoid a flash of the wrong theme.
+      try {
+        var saved = localStorage.getItem('teal_khata_theme');
+        // The fintech dashboard is dark-first; only an explicit light choice opts out.
+        var dark = saved !== 'light';
+        if (dark) document.documentElement.classList.add('dark');
+      } catch (error) {
+        /* localStorage can be unavailable in private/sandboxed contexts. */
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/index-xVICsW5k.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CeELCy1g.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

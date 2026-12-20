@@ -1,0 +1,1094 @@
+<!doctype html>
+<!--
+  A.M.C KHATABOOK (AMC Khata Book) — Official Website
+  Copyright © 2026 CHAUDHARI AKBARALI MAHAMMADBHAI. All rights reserved.
+  Proprietary and confidential. Unauthorized copying, modification,
+  distribution, or reverse-engineering is strictly prohibited.
+  Contact: chaudhariakbar429@gmail.com | 9724633253
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>A.M.C KHATABOOK — Official Website | Smart Wealth &amp; Expense Tracker</title>
+    <meta
+      name="description"
+      content="A.M.C KHATABOOK — track cash in hand, bank accounts, investments and expenses in one clean dashboard. EMI & SIP auto-debit reminders, ledgers, AI assistant and more. Available as Android app and Web app."
+    />
+    <meta name="author" content="CHAUDHARI AKBARALI MAHAMMADBHAI" />
+    <meta name="copyright" content="Copyright © 2026 CHAUDHARI AKBARALI MAHAMMADBHAI. All rights reserved." />
+    <meta name="license" content="UNLICENSED — Proprietary and confidential" />
+    <meta name="theme-color" content="#070B10" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content="A.M.C KHATABOOK — Official Website" />
+    <meta
+      property="og:description"
+      content="Your money, one clean khatabook. Cash + Bank + Investment + Expense — all in one beautiful dashboard."
+    />
+    <meta property="og:type" content="website" />
+    <style>
+      :root {
+        --bg: #070b10;
+        --bg-2: #0b121c;
+        --card: #0e151f;
+        --card-2: #131c29;
+        --line: #1c2838;
+        --text: #f1f5f9;
+        --muted: #8b9bb4;
+        --blue: #4f9cff;
+        --indigo: #6366f1;
+        --violet: #a78bfa;
+        --pink: #f472b6;
+        --teal: #2dd4bf;
+        --amber: #fbbf24;
+        --coral: #fb7185;
+        --green: #34d399;
+        --radius: 22px;
+        --maxw: 1120px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Inter, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+        background:
+          radial-gradient(900px 500px at 85% -5%, rgba(99, 102, 241, 0.22), transparent 60%),
+          radial-gradient(700px 420px at -5% 12%, rgba(79, 156, 255, 0.16), transparent 60%),
+          var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      a { color: inherit; text-decoration: none; }
+      img { max-width: 100%; display: block; }
+      .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: blur(14px);
+        background: rgba(7, 11, 16, 0.72);
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.25s ease, background 0.25s ease;
+      }
+      .site-header.scrolled { border-color: var(--line); background: rgba(7, 11, 16, 0.9); }
+      .header-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        height: 62px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+        flex-shrink: 0;
+      }
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 11px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #3b82f6, #6366f1 55%, #a855f7);
+        box-shadow: 0 8px 22px -6px rgba(99, 102, 241, 0.8);
+        color: #fff;
+        flex-shrink: 0;
+      }
+      .brand-mark svg { width: 19px; height: 19px; }
+      .brand-text {
+        font-weight: 800;
+        font-size: 16.5px;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        background-image: linear-gradient(92deg, #60a5fa 0%, #818cf8 34%, #c084fc 66%, #f472b6 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.35));
+      }
+      .brand-official {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--teal);
+        border: 1px solid rgba(45, 212, 191, 0.35);
+        background: rgba(45, 212, 191, 0.08);
+        border-radius: 999px;
+        padding: 2px 8px;
+        white-space: nowrap;
+      }
+      .main-nav { display: none; align-items: center; gap: 26px; margin-left: auto; }
+      .main-nav a { color: var(--muted); font-size: 14px; font-weight: 500; transition: color 0.2s; }
+      .main-nav a:hover { color: var(--text); }
+      .header-cta { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; }
+      .header-cta .btn { display: none; }
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--text);
+        cursor: pointer;
+      }
+      .menu-toggle svg { width: 20px; height: 20px; }
+      .mobile-nav {
+        display: none;
+        flex-direction: column;
+        gap: 4px;
+        padding: 8px 20px 16px;
+        border-top: 1px solid var(--line);
+        background: rgba(7, 11, 16, 0.97);
+      }
+      .mobile-nav.open { display: flex; }
+      .mobile-nav a {
+        padding: 11px 12px;
+        border-radius: 12px;
+        color: var(--text);
+        font-weight: 500;
+        font-size: 15px;
+      }
+      .mobile-nav a:active { background: var(--card-2); }
+      @media (min-width: 900px) {
+        .main-nav { display: flex; }
+        .header-cta { margin-left: 8px; }
+        .header-cta .btn { display: inline-flex; }
+        .menu-toggle { display: none; }
+      }
+      @media (max-width: 389px) {
+        .brand-text { font-size: 14.5px; }
+        .brand-mark { width: 30px; height: 30px; border-radius: 10px; }
+        .brand-official { display: none; }
+      }
+
+      /* ---------- Buttons ---------- */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-weight: 700;
+        font-size: 14.5px;
+        border-radius: 999px;
+        padding: 12px 20px;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s;
+        white-space: nowrap;
+        line-height: 1;
+      }
+      .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+      .btn:active { transform: scale(0.97); }
+      .btn-primary {
+        color: #fff;
+        background: linear-gradient(135deg, #3b82f6, #6366f1 60%, #8b5cf6);
+        box-shadow: 0 10px 30px -8px rgba(99, 102, 241, 0.85), 0 0 22px -8px rgba(59, 130, 246, 0.8);
+      }
+      .btn-primary:hover { box-shadow: 0 14px 36px -8px rgba(99, 102, 241, 0.95), 0 0 26px -6px rgba(59, 130, 246, 0.9); }
+      .btn-ghost {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(8px);
+      }
+      .btn-ghost:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.28); }
+      .btn-sm { padding: 9px 16px; font-size: 13.5px; }
+      .btn-lg { padding: 15px 26px; font-size: 16px; }
+
+      /* ---------- Hero ---------- */
+      .hero { position: relative; padding: 46px 0 30px; }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: #93c5fd;
+        background: rgba(79, 156, 255, 0.1);
+        border: 1px solid rgba(79, 156, 255, 0.3);
+        padding: 7px 13px;
+        border-radius: 999px;
+        margin-bottom: 20px;
+      }
+      .eyebrow .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 10px var(--green);
+      }
+      .hero h1 {
+        margin: 0 0 16px;
+        font-size: clamp(34px, 6.4vw, 56px);
+        line-height: 1.06;
+        letter-spacing: -0.025em;
+        font-weight: 850;
+      }
+      .grad-text {
+        background-image: linear-gradient(92deg, #60a5fa 0%, #818cf8 40%, #c084fc 72%, #f472b6 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+      }
+      .hero .lead {
+        font-size: clamp(15px, 2vw, 18px);
+        color: var(--muted);
+        max-width: 540px;
+        margin: 0 0 28px;
+      }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+      .hero-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+        color: var(--muted);
+        font-size: 13.5px;
+        font-weight: 500;
+      }
+      .hero-badges li { display: inline-flex; align-items: center; gap: 7px; }
+      .hero-badges svg { width: 15px; height: 15px; color: var(--green); flex-shrink: 0; }
+
+      /* Phone mockup */
+      .phone-wrap { position: relative; display: flex; justify-content: center; padding: 10px 0; }
+      .phone-glow {
+        position: absolute;
+        inset: auto 8% 4% 8%;
+        height: 58%;
+        background: radial-gradient(closest-side, rgba(99, 102, 241, 0.55), rgba(59, 130, 246, 0.25) 55%, transparent);
+        filter: blur(38px);
+        z-index: 0;
+      }
+      .phone {
+        position: relative;
+        z-index: 1;
+        width: min(300px, 78vw);
+        border-radius: 40px;
+        padding: 10px;
+        background: linear-gradient(160deg, #24324a, #0d1420 60%);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow:
+          0 40px 80px -30px rgba(0, 0, 0, 0.9),
+          0 0 60px -18px rgba(99, 102, 241, 0.55),
+          inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      }
+      .phone-screen {
+        border-radius: 31px;
+        overflow: hidden;
+        background: #070b10;
+        position: relative;
+      }
+      .phone-screen img { width: 100%; height: auto; }
+      .float-chip {
+        position: absolute;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 13px;
+        border-radius: 16px;
+        background: rgba(14, 21, 31, 0.88);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 16px 34px -14px rgba(0, 0, 0, 0.8);
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .float-chip small { display: block; font-weight: 500; font-size: 10.5px; color: var(--muted); }
+      .float-chip .ic {
+        width: 30px;
+        height: 30px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        flex-shrink: 0;
+      }
+      .float-chip .ic svg { width: 16px; height: 16px; }
+      .chip-a { top: 64px; left: -6px; animation: bob 5s ease-in-out infinite; }
+      .chip-b { bottom: 92px; right: -6px; animation: bob 5.6s ease-in-out 0.6s infinite; }
+      .chip-a .ic { background: linear-gradient(135deg, #fb923c, #f97316); }
+      .chip-b .ic { background: linear-gradient(135deg, #2dd4bf, #14b8a6); }
+      @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+
+      @media (min-width: 920px) {
+        .hero { padding: 74px 0 56px; }
+        .hero-grid { grid-template-columns: 1.08fr 0.92fr; gap: 48px; }
+        .phone { width: 310px; }
+        .chip-a { left: -26px; }
+        .chip-b { right: -26px; }
+      }
+
+      /* ---------- Sections ---------- */
+      section { padding: 56px 0; }
+      .section-head { text-align: center; max-width: 640px; margin: 0 auto 40px; }
+      .section-head .kicker {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--violet);
+        margin: 0 0 10px;
+      }
+      .section-head h2 {
+        margin: 0 0 12px;
+        font-size: clamp(26px, 4.4vw, 38px);
+        letter-spacing: -0.02em;
+        line-height: 1.12;
+        font-weight: 800;
+      }
+      .section-head p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+      /* Stats strip */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-top: 8px;
+      }
+      .stat {
+        background: linear-gradient(160deg, rgba(19, 28, 41, 0.9), rgba(14, 21, 31, 0.9));
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 18px 16px;
+        text-align: center;
+      }
+      .stat b { display: block; font-size: 26px; letter-spacing: -0.02em; }
+      .stat span { color: var(--muted); font-size: 12.5px; font-weight: 500; }
+      @media (min-width: 760px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+
+      /* Features */
+      .features-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      @media (min-width: 640px) { .features-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 980px) { .features-grid { grid-template-columns: repeat(4, 1fr); } }
+      .feature {
+        background: linear-gradient(165deg, rgba(19, 28, 41, 0.85), rgba(14, 21, 31, 0.92));
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 22px 20px;
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+      .feature:hover {
+        transform: translateY(-3px);
+        border-color: rgba(99, 102, 241, 0.5);
+        box-shadow: 0 22px 44px -26px rgba(99, 102, 241, 0.65);
+      }
+      .feature .ic {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        margin-bottom: 14px;
+      }
+      .feature .ic svg { width: 21px; height: 21px; }
+      .feature h3 { margin: 0 0 6px; font-size: 16.5px; font-weight: 700; }
+      .feature p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+      .ic-blue { background: linear-gradient(135deg, #60a5fa, #3b82f6); box-shadow: 0 8px 20px -6px rgba(59, 130, 246, 0.75); }
+      .ic-violet { background: linear-gradient(135deg, #a78bfa, #8b5cf6); box-shadow: 0 8px 20px -6px rgba(139, 92, 246, 0.75); }
+      .ic-teal { background: linear-gradient(135deg, #2dd4bf, #14b8a6); box-shadow: 0 8px 20px -6px rgba(20, 184, 166, 0.75); }
+      .ic-orange { background: linear-gradient(135deg, #fb923c, #f97316); box-shadow: 0 8px 20px -6px rgba(249, 115, 22, 0.75); }
+      .ic-coral { background: linear-gradient(135deg, #fb7185, #f43f5e); box-shadow: 0 8px 20px -6px rgba(244, 63, 94, 0.75); }
+      .ic-indigo { background: linear-gradient(135deg, #818cf8, #6366f1); box-shadow: 0 8px 20px -6px rgba(99, 102, 241, 0.75); }
+      .ic-green { background: linear-gradient(135deg, #34d399, #10b981); box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.75); }
+      .ic-amber { background: linear-gradient(135deg, #fbbf24, #f59e0b); box-shadow: 0 8px 20px -6px rgba(245, 158, 11, 0.75); }
+
+      /* Screenshots */
+      .shots {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      @media (min-width: 900px) { .shots { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
+      .shot {
+        border-radius: 24px;
+        padding: 8px;
+        background: linear-gradient(160deg, #1a2537, #0c131d 65%);
+        border: 1px solid var(--line);
+        box-shadow: 0 24px 50px -28px rgba(0, 0, 0, 0.85);
+        transition: transform 0.2s ease, border-color 0.2s ease;
+      }
+      .shot:hover { transform: translateY(-4px); border-color: rgba(99, 102, 241, 0.55); }
+      .shot img { width: 100%; border-radius: 17px; }
+      .shot figcaption {
+        text-align: center;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--muted);
+        padding: 9px 4px 4px;
+      }
+
+      /* How it works */
+      .steps { display: grid; grid-template-columns: 1fr; gap: 14px; }
+      @media (min-width: 820px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+      .step {
+        position: relative;
+        background: linear-gradient(165deg, rgba(19, 28, 41, 0.85), rgba(14, 21, 31, 0.95));
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 24px 22px;
+      }
+      .step .num {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 15px;
+        color: #fff;
+        background: linear-gradient(135deg, #3b82f6, #6366f1);
+        box-shadow: 0 8px 22px -6px rgba(99, 102, 241, 0.8);
+        margin-bottom: 14px;
+      }
+      .step h3 { margin: 0 0 6px; font-size: 17px; }
+      .step p { margin: 0; color: var(--muted); font-size: 14px; }
+
+      /* Web app + download band */
+      .band-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+      @media (min-width: 860px) { .band-grid { grid-template-columns: 1fr 1fr; gap: 20px; } }
+      .band-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 26px;
+        padding: 30px 26px;
+        border: 1px solid rgba(129, 140, 248, 0.32);
+      }
+      .band-web {
+        background-color: #1d3fa8;
+        background-image:
+          radial-gradient(110% 130% at 100% 0%, rgba(96, 165, 250, 0.52) 0%, rgba(96, 165, 250, 0) 58%),
+          radial-gradient(95% 120% at 0% 100%, rgba(139, 92, 246, 0.46) 0%, rgba(139, 92, 246, 0) 58%),
+          linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 46%, #4338ca 100%);
+        box-shadow: 0 28px 60px -30px rgba(59, 130, 246, 0.75), 0 0 34px -16px rgba(99, 102, 241, 0.55);
+      }
+      .band-download {
+        background:
+          radial-gradient(120% 120% at 100% 0%, rgba(45, 212, 191, 0.16), transparent 55%),
+          linear-gradient(160deg, #131c29, #0e151f);
+        box-shadow: 0 28px 60px -34px rgba(20, 184, 166, 0.4);
+      }
+      .band-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+        background-size: 42px 42px;
+        -webkit-mask-image: radial-gradient(80% 80% at 78% 18%, #000 20%, transparent 75%);
+        mask-image: radial-gradient(80% 80% at 78% 18%, #000 20%, transparent 75%);
+        pointer-events: none;
+      }
+      .band-card > * { position: relative; }
+      .band-card .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        margin-bottom: 14px;
+      }
+      .band-download .tag { background: rgba(45, 212, 191, 0.1); border-color: rgba(45, 212, 191, 0.3); color: var(--teal); }
+      .band-card h3 { margin: 0 0 8px; font-size: clamp(21px, 3vw, 26px); letter-spacing: -0.015em; line-height: 1.15; }
+      .band-card p { margin: 0 0 20px; font-size: 14.5px; opacity: 0.86; max-width: 420px; }
+      .band-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+      .band-web .btn-light {
+        color: #1e3a8a;
+        background: #fff;
+        box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.6);
+      }
+      .band-web .btn-light:hover { background: #eff6ff; }
+      .band-web .btn-outline {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+      .band-web .btn-outline:hover { background: rgba(255, 255, 255, 0.2); }
+      .band-web .mini-note { margin: 14px 0 0; font-size: 12.5px; opacity: 0.78; }
+      .dl-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 16px;
+        margin-top: 16px;
+        padding: 0;
+        list-style: none;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .dl-meta li { display: inline-flex; align-items: center; gap: 6px; }
+      .dl-meta svg { width: 14px; height: 14px; color: var(--teal); flex-shrink: 0; }
+      .install-steps {
+        margin: 16px 0 0;
+        padding: 14px 16px 14px 32px;
+        border-radius: 16px;
+        background: rgba(7, 11, 16, 0.55);
+        border: 1px dashed var(--line);
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .install-steps li { margin: 4px 0; }
+      .install-steps b { color: var(--text); }
+
+      /* FAQ */
+      .faq { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+      .faq details {
+        background: linear-gradient(165deg, rgba(19, 28, 41, 0.85), rgba(14, 21, 31, 0.95));
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 0 18px;
+      }
+      .faq details[open] { border-color: rgba(99, 102, 241, 0.45); }
+      .faq summary {
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 16px 0;
+        font-weight: 650;
+        font-size: 15px;
+      }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary::after {
+        content: "+";
+        font-size: 20px;
+        font-weight: 500;
+        color: var(--blue);
+        line-height: 1;
+        flex-shrink: 0;
+      }
+      .faq details[open] summary::after { content: "−"; }
+      .faq details p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+
+      /* Contact */
+      .contact-card {
+        background: linear-gradient(160deg, rgba(19, 28, 41, 0.9), rgba(14, 21, 31, 0.95));
+        border: 1px solid var(--line);
+        border-radius: 26px;
+        padding: 28px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px 34px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .contact-card h3 { margin: 0 0 6px; font-size: 21px; }
+      .contact-card p { margin: 0; color: var(--muted); font-size: 14px; }
+      .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+      @media (max-width: 480px) {
+        .contact-card { padding: 22px 18px; }
+        .contact-actions { width: 100%; }
+        .contact-actions .btn { max-width: 100%; white-space: normal; word-break: break-word; line-height: 1.3; font-size: 13.5px; padding: 12px 16px; text-align: center; }
+      }
+
+      /* Footer */
+      .site-footer { border-top: 1px solid var(--line); margin-top: 26px; padding: 34px 0 90px; }
+      .footer-grid { display: flex; flex-wrap: wrap; gap: 24px 40px; justify-content: space-between; align-items: flex-start; }
+      .footer-brand p { margin: 10px 0 0; color: var(--muted); font-size: 13px; max-width: 340px; }
+      .footer-col h4 {
+        margin: 0 0 10px;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .footer-col a { display: block; color: var(--text); font-size: 14px; padding: 3px 0; opacity: 0.85; }
+      .footer-col a:hover { color: var(--blue); opacity: 1; }
+      .footer-bottom {
+        margin-top: 28px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(28, 40, 56, 0.6);
+        color: var(--muted);
+        font-size: 12.5px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+        justify-content: space-between;
+      }
+      .footer-bottom strong { color: var(--text); font-weight: 600; }
+
+      /* Mobile sticky bottom CTA */
+      .mobile-cta {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        z-index: 40;
+        display: flex;
+        gap: 8px;
+        padding: 8px;
+        border-radius: 999px;
+        background: rgba(14, 21, 31, 0.92);
+        border: 1px solid var(--line);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.85);
+      }
+      .mobile-cta .btn { flex: 1; padding: 12px 12px; font-size: 13.5px; }
+      @media (min-width: 900px) { .mobile-cta { display: none; } .site-footer { padding-bottom: 34px; } }
+
+      @media (prefers-reduced-motion: reduce) {
+        .chip-a, .chip-b { animation: none; }
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================= Header ================= -->
+    <header class="site-header" id="top">
+      <div class="wrap header-row">
+        <a class="brand" href="#top" aria-label="A.M.C KHATABOOK home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1" />
+              <path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H5a2 2 0 0 1-2-2Z" />
+              <circle cx="16.5" cy="14" r="1.2" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <span class="brand-text">A.M.C KHATABOOK</span>
+          <span class="brand-official">Official</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a href="#screens">Screenshots</a>
+          <a href="#how">How it works</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-cta">
+          <a class="btn btn-ghost btn-sm" href="#download">Download APK</a>
+          <a class="btn btn-primary btn-sm" href="/app" target="_blank" rel="noopener">Open Web App</a>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+        <a href="#features">Features</a>
+        <a href="#screens">Screenshots</a>
+        <a href="#how">How it works</a>
+        <a href="#download">Download APK</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ================= Hero ================= -->
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="eyebrow"><span class="dot"></span> Official App Website</span>
+            <h1>Your Money.<br /><span class="grad-text">One Clean Khatabook.</span></h1>
+            <p class="lead">
+              A.M.C KHATABOOK brings your <strong>Cash in Hand</strong>, <strong>Bank Accounts</strong>,
+              <strong>Investments</strong> and <strong>Expenses</strong> into one beautiful dashboard — with
+              EMI &amp; SIP auto-debit reminders, ledgers, and an AI assistant that understands your money.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="/app" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 4 14h7l-1 7 9-11h-7l1-7Z" /></svg>
+                Open Web App
+              </a>
+              <a class="btn btn-ghost btn-lg" href="/download/amc-khatabook.apk" download>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4" /><path d="M5 21h14" /></svg>
+                Download Android APK
+              </a>
+            </div>
+            <ul class="hero-badges">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7" /></svg> English · हिंदी · ગુજરાતી</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7" /></svg> Works offline on phone storage</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7" /></svg> Free demo mode</li>
+            </ul>
+          </div>
+
+          <div class="phone-wrap">
+            <div class="phone-glow" aria-hidden="true"></div>
+            <div class="float-chip chip-a">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1" /><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H5a2 2 0 0 1-2-2Z" /></svg></span>
+              <span>Total Balance<small>Cash + Bank + Invest</small></span>
+            </div>
+            <div class="float-chip chip-b">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5m0 14h16" /><path d="m7 15 4-4 3 3 5-6" /></svg></span>
+              <span>Auto Debit<small>EMI &amp; SIP reminders</small></span>
+            </div>
+            <div class="phone">
+              <div class="phone-screen">
+                <img src="/site-assets/screens/home.png" width="390" height="844" alt="A.M.C KHATABOOK home dashboard — My Wealth Dashboard with total balance, cash, bank, investments and expenses" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Stats ================= -->
+      <section style="padding-top: 10px">
+        <div class="wrap">
+          <div class="stats">
+            <div class="stat"><b class="grad-text">4-in-1</b><span>Cash · Bank · Invest · Expense</span></div>
+            <div class="stat"><b class="grad-text">3</b><span>Languages supported</span></div>
+            <div class="stat"><b class="grad-text">AI</b><span>Built-in expense assistant</span></div>
+            <div class="stat"><b class="grad-text">100%</b><span>Data stays on your device</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Features ================= -->
+      <section id="features">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">Features</p>
+            <h2>Everything you need to <span class="grad-text">master your money</span></h2>
+            <p>Built for daily life — from chai-paani expenses to SIPs, EMIs and bank statements.</p>
+          </div>
+          <div class="features-grid">
+            <article class="feature">
+              <span class="ic ic-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5m0 14h16" /><path d="m7 15 4-4 3 3 5-6" /></svg></span>
+              <h3>Wealth Dashboard</h3>
+              <p>Total Balance = Cash + Bank + Investment. One glance and you know exactly where you stand.</p>
+            </article>
+            <article class="feature">
+              <span class="ic ic-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4" /></svg></span>
+              <h3>Auto Debit Details</h3>
+              <p>EMI, SIP, bank mandates and recurring expenses in one place — with a 1-day-before Approve / Cancel reminder.</p>
+            </article>
+            <article class="feature">
+              <span class="ic ic-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7" /><path d="M5 10v9h14v-9M9 19v-5h6v5" /></svg></span>
+              <h3>Bank Accounts &amp; Ledgers</h3>
+              <p>Add all your bank accounts, see balances, and tap any account for its full transaction statement.</p>
+            </article>
+            <article class="feature">
+              <span class="ic ic-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2" /><circle cx="12" cy="12" r="2.5" /><path d="M6 12h.01M18 12h.01" /></svg></span>
+              <h3>Cash in Hand</h3>
+              <p>Track cash top-ups and spends with a clean cash ledger — no bank account needed.</p>
+            </article>
+            <article class="feature">
+              <span class="ic ic-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M7 8h9M7 12h9M7 16h9" /><path d="M16 8v4" /></svg></span>
+              <h3>Investments Portfolio</h3>
+              <p>FD, PPF, Mutual Funds, LIC and more — allocation chart, profit/loss and average holding value.</p>
+            </article>
+            <article class="feature">
+              <span class="ic ic-coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z" /><path d="M8 9h8M8 13h8M8 17h5" /></svg></span>
+              <h3>Expense Ledger</h3>
+              <p>Category summary with % bars, month filters, search and quick add — every rupee accounted for.</p>
+            </article>
+            <article class="feature">
+              <span class="ic ic-indigo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="12" rx="3" /><path d="M12 3v4M9 13h.01M15 13h.01M9 16h6" /></svg></span>
+              <h3>AI Expense Assistant</h3>
+              <p>Type or tap — the smart bot adds expenses in 3 steps (amount → category → cash / online &amp; bank).</p>
+            </article>
+            <article class="feature">
+              <span class="ic ic-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6l-7-3Z" /><path d="m9 12 2 2 4-4" /></svg></span>
+              <h3>Private &amp; Secure</h3>
+              <p>Your data stays on your device by default. Optional cloud sync keeps your ledgers safe across devices.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Screenshots ================= -->
+      <section id="screens">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">Screenshots</p>
+            <h2>Designed to feel <span class="grad-text">premium</span></h2>
+            <p>Deep navy dark theme, glowing accents and crisp typography — on every screen size.</p>
+          </div>
+          <div class="shots">
+            <figure class="shot" style="margin: 0">
+              <img src="/site-assets/screens/home.png" width="390" height="844" loading="lazy" alt="Home — My Wealth Dashboard" />
+              <figcaption>Wealth Dashboard</figcaption>
+            </figure>
+            <figure class="shot" style="margin: 0">
+              <img src="/site-assets/screens/accounts.png" width="390" height="844" loading="lazy" alt="Accounts — Bank accounts and ledgers" />
+              <figcaption>Bank Accounts &amp; Ledgers</figcaption>
+            </figure>
+            <figure class="shot" style="margin: 0">
+              <img src="/site-assets/screens/investments.png" width="390" height="844" loading="lazy" alt="Investments — Portfolio value and asset allocation" />
+              <figcaption>Investments Portfolio</figcaption>
+            </figure>
+            <figure class="shot" style="margin: 0">
+              <img src="/site-assets/screens/expense.png" width="390" height="844" loading="lazy" alt="Expense — Category summary and expense ledger" />
+              <figcaption>Expense Ledger</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= How it works ================= -->
+      <section id="how">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">How it works</p>
+            <h2>Up and running in <span class="grad-text">under a minute</span></h2>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <span class="num">1</span>
+              <h3>Open Web App or Install APK</h3>
+              <p>Try instantly in your browser or download the Android app — both stay in sync with your account when you sign in.</p>
+            </div>
+            <div class="step">
+              <span class="num">2</span>
+              <h3>Add Cash, Banks &amp; Investments</h3>
+              <p>Set up your accounts once. Your Total Balance updates automatically with every transaction.</p>
+            </div>
+            <div class="step">
+              <span class="num">3</span>
+              <h3>Track Daily &amp; Automate</h3>
+              <p>Log expenses in seconds, add EMI/SIP auto-debits and get reminded a day before every due date.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Web app + Download ================= -->
+      <section id="download" style="padding-top: 10px">
+        <div class="wrap">
+          <div class="band-grid">
+            <!-- Web App -->
+            <div class="band-card band-web">
+              <span class="tag">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 4 5.7 4 9s-1.5 6.4-4 9c-2.5-2.6-4-5.7-4-9s1.5-6.4 4-9Z" /></svg>
+                Web App — No install needed
+              </span>
+              <h3>Use A.M.C KHATABOOK in your browser</h3>
+              <p>
+                Open the full app right here — works on Android, iPhone, tablet and desktop. Same features, same
+                look, instant access.
+              </p>
+              <div class="band-actions">
+                <a class="btn btn-light btn-lg" href="/app" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9" /><path d="M10 6H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5" /></svg>
+                  Launch Web App
+                </a>
+                <a class="btn btn-outline btn-lg" href="#features">See features</a>
+              </div>
+              <p class="mini-note">Tip: In Chrome, tap the menu ⋮ → “Add to Home screen” to use it like an app.</p>
+            </div>
+
+            <!-- Android APK -->
+            <div class="band-card band-download">
+              <span class="tag">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="12" height="11" rx="2.5" /><path d="M8 6l-1.5-3M16 6l1.5-3M9 13h.01M15 13h.01M12 9v11" /></svg>
+                Android App — Direct APK
+              </span>
+              <h3>Download for Android</h3>
+              <p>
+                Install the native Android app for the full mobile experience — notifications, home-screen icon
+                and offline storage on your phone.
+              </p>
+              <div class="band-actions">
+                <a class="btn btn-primary btn-lg" href="/download/amc-khatabook.apk" download>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4" /><path d="M5 21h14" /></svg>
+                  Download APK
+                </a>
+              </div>
+              <ul class="dl-meta">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7" /></svg> Android 7.0+</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7" /></svg> ~10.6 MB</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7" /></svg> Signed &amp; verified build</li>
+              </ul>
+              <ol class="install-steps">
+                <li>Tap <b>Download APK</b> on your phone.</li>
+                <li>Allow <b>“Install unknown apps”</b> if Android asks.</li>
+                <li>Open the downloaded file → <b>Install</b> → done.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FAQ ================= -->
+      <section id="faq">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">FAQ</p>
+            <h2>Frequently asked <span class="grad-text">questions</span></h2>
+          </div>
+          <div class="faq">
+            <details open>
+              <summary>Is A.M.C KHATABOOK free to use?</summary>
+              <p>
+                Yes — you can explore the full app in free demo mode. Create an account with your email to keep
+                your ledgers saved to your profile.
+              </p>
+            </details>
+            <details>
+              <summary>What is the difference between the Web App and the Android APK?</summary>
+              <p>
+                Both run the same app. The Web App opens instantly in any browser (Android, iPhone, PC). The
+                Android APK installs as a phone app with a home-screen icon, local notifications and offline
+                storage.
+              </p>
+            </details>
+            <details>
+              <summary>Where is my data stored?</summary>
+              <p>
+                By default everything is stored on your own device (phone storage / browser storage). When you
+                sign in with your account, your data can sync securely to your profile so it stays safe.
+              </p>
+            </details>
+            <details>
+              <summary>Which languages are supported?</summary>
+              <p>English, Hindi (हिंदी) and Gujarati (ગુજરાતી) — switch anytime from the side menu.</p>
+            </details>
+            <details>
+              <summary>How do Auto Debit reminders work?</summary>
+              <p>
+                Add an EMI, SIP, bank mandate or recurring expense with its due day. One day before the due date
+                the app shows an Approve / Cancel pop-up — approve to debit the selected bank, or cancel to skip
+                that month.
+              </p>
+            </details>
+            <details>
+              <summary>Is this an official app?</summary>
+              <p>
+                Yes. A.M.C KHATABOOK is an official product designed and developed by CHAUDHARI AKBARALI
+                MAHAMMADBHAI. This website is its official home.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Contact ================= -->
+      <section id="contact" style="padding-top: 10px">
+        <div class="wrap">
+          <div class="contact-card">
+            <div>
+              <h3>Need help or have feedback?</h3>
+              <p>Reach out to the developer directly — we’d love to hear from you.</p>
+            </div>
+            <div class="contact-actions">
+              <a class="btn btn-primary" href="mailto:chaudhariakbar429@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+                chaudhariakbar429@gmail.com
+              </a>
+              <a class="btn btn-ghost" href="tel:+919724633253">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" /></svg>
+                +91 97246 33253
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= Footer ================= -->
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="#top">
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1" /><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H5a2 2 0 0 1-2-2Z" /><circle cx="16.5" cy="14" r="1.2" fill="currentColor" stroke="none" /></svg>
+              </span>
+              <span class="brand-text">A.M.C KHATABOOK</span>
+            </a>
+            <p>
+              Smart wealth, expense &amp; ledger tracker for everyday India. Cash, bank, investments and
+              auto-debits — all in one clean khatabook.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Product</h4>
+            <a href="/app" target="_blank" rel="noopener">Open Web App</a>
+            <a href="/download/amc-khatabook.apk" download>Download Android APK</a>
+            <a href="#features">Features</a>
+            <a href="#screens">Screenshots</a>
+          </div>
+          <div class="footer-col">
+            <h4>Support</h4>
+            <a href="#faq">FAQ</a>
+            <a href="#how">How it works</a>
+            <a href="mailto:chaudhariakbar429@gmail.com">Email us</a>
+            <a href="tel:+919724633253">Call us</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span id="year">2026</span> <strong>CHAUDHARI AKBARALI MAHAMMADBHAI</strong>. All rights reserved.</span>
+          <span>Proprietary &amp; confidential · Unauthorized copying or distribution is prohibited.</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile sticky CTA -->
+    <div class="mobile-cta" aria-label="Quick actions">
+      <a class="btn btn-ghost" href="/download/amc-khatabook.apk" download>Download APK</a>
+      <a class="btn btn-primary" href="/app" target="_blank" rel="noopener">Open Web App</a>
+    </div>
+
+    <script>
+      (function () {
+        var header = document.querySelector(".site-header");
+        var onScroll = function () {
+          if (window.scrollY > 8) header.classList.add("scrolled");
+          else header.classList.remove("scrolled");
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        var toggle = document.getElementById("menuToggle");
+        var nav = document.getElementById("mobileNav");
+        if (toggle && nav) {
+          toggle.addEventListener("click", function () {
+            var open = nav.classList.toggle("open");
+            toggle.setAttribute("aria-expanded", open ? "true" : "false");
+          });
+          nav.addEventListener("click", function (e) {
+            if (e.target && e.target.tagName === "A") {
+              nav.classList.remove("open");
+              toggle.setAttribute("aria-expanded", "false");
+            }
+          });
+        }
+
+        var year = document.getElementById("year");
+        if (year) year.textContent = String(new Date().getFullYear());
+      })();
+    </script>
+  </body>
+</html>
