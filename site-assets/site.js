@@ -69,7 +69,7 @@
       },
       {
         q: 'What is the difference between the Web App and the Android APK?',
-        a: 'The Web App runs instantly in any modern browser with zero installation (you can add it to your Chrome home screen). The Android APK (~10.6 MB, Android 8.0+) gives you a signed, installable native mobile package.'
+        a: 'The Web App runs instantly in any modern browser with zero installation (you can add it to your Chrome home screen). The Android APK (~11 MB, Android 8.0+) gives you a signed, installable native mobile package.'
       },
       {
         q: 'Where is my data stored?',
