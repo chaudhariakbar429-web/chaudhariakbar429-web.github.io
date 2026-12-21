@@ -2,7 +2,8 @@
  * A.M.C KHATABOOK (AMC Khata Book) — Official Website script
  * Copyright © 2026 CHAUDHARI AKBARALI MAHAMMADBHAI. All rights reserved.
  * Proprietary and confidential. Unauthorized copying, modification,
- * distribution, or reverse-engineering is strictly prohibited.
+ * distribution, or reverse-engineering is strictly prohibited and may
+ * result in legal action under applicable copyright and other laws.
  * Contact: chaudhariakbar429@gmail.com | 9724633253
  *
  * Interactive demo (in-memory sample data only): hero totals, recent ledger,
