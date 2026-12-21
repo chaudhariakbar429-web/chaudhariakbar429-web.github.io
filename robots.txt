@@ -1,2 +1,8 @@
+# A.M.C KHATABOOK (AMC Khata Book)
+# Copyright © 2026 CHAUDHARI AKBARALI MAHAMMADBHAI. All rights reserved.
+# Proprietary and confidential. Unauthorized copying, modification,
+# distribution, or reverse-engineering is strictly prohibited.
+# Contact: chaudhariakbar429@gmail.com | 9724633253
+
 User-agent: *
 Allow: /
