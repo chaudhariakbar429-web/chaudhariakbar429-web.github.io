@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.tealkhata.app",
+      "sha256_cert_fingerprints": [
+        "5F:D3:A2:3A:52:62:F0:85:30:6C:48:1B:0B:E1:8A:00:82:35:F0:E8:30:55:98:C1:7F:1E:23:4C:83:AF:C9:A5"
+      ]
+    }
+  }
+]

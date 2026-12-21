@@ -1,0 +1,171 @@
+<!doctype html>
+<!--
+  A.M.C KHATABOOK (AMC Khata Book)
+  Copyright © 2026 CHAUDHARI AKBARALI MAHAMMADBHAI. All rights reserved.
+  Proprietary and confidential. Unauthorized copying, modification,
+  distribution, or reverse-engineering is strictly prohibited.
+  Contact: chaudhariakbar429@gmail.com | 9724633253
+
+  "Forgot password" landing page: https://chaudhariakbar429-web.github.io/reset-password
+  - Android App Link (verified via /.well-known/assetlinks.json) opens the app directly.
+  - If the browser loaded this page instead, it forwards the reset tokens to the
+    custom scheme (amckhatabook://reset-password) so the app still opens first.
+  - Without the app, "Continue in browser" hands the tokens to the web app (/app/).
+-->
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#070B19" />
+    <meta name="robots" content="noindex" />
+    <title>Reset Password — A.M.C KHATABOOK</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        padding: 20px;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        color: #e6edf7;
+        background:
+          radial-gradient(60% 50% at 12% 8%, rgba(56, 189, 248, 0.22), transparent 70%),
+          radial-gradient(55% 45% at 92% 18%, rgba(99, 102, 241, 0.24), transparent 70%),
+          radial-gradient(60% 50% at 50% 105%, rgba(192, 132, 252, 0.18), transparent 70%),
+          #070b19;
+      }
+      .card {
+        width: 100%;
+        max-width: 420px;
+        padding: 26px 22px;
+        border-radius: 28px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(13, 22, 34, 0.82));
+        box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(18px);
+        text-align: center;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(125, 211, 252, 0.3);
+        background: rgba(56, 189, 248, 0.1);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #7dd3fc;
+      }
+      .icon {
+        width: 64px;
+        height: 64px;
+        margin: 18px auto 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #3b82f6, #6366f1);
+        box-shadow: 0 14px 34px -12px rgba(99, 102, 241, 0.9);
+      }
+      h1 { margin: 0 0 8px; font-size: 25px; line-height: 1.2; color: #ffffff; }
+      p { margin: 0; font-size: 14px; line-height: 1.55; color: #9fb0c8; }
+      .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+      a.btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 14px 20px;
+        border-radius: 999px;
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: filter 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      }
+      a.primary {
+        color: #ffffff;
+        background: linear-gradient(90deg, #3b82f6, #6366f1);
+        box-shadow: 0 14px 30px -14px rgba(59, 130, 246, 0.9);
+      }
+      a.primary:hover { filter: brightness(1.1); }
+      a.secondary {
+        color: #c7d2fe;
+        border: 1px solid rgba(165, 180, 252, 0.35);
+        background: rgba(99, 102, 241, 0.1);
+      }
+      a.secondary:hover { border-color: rgba(165, 180, 252, 0.7); background: rgba(99, 102, 241, 0.18); }
+      .hint { margin-top: 14px; font-size: 12px; color: #7c8ba3; }
+      footer { font-size: 12px; text-align: center; color: #7c8ba3; }
+      footer strong { color: #c7d2fe; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <span class="badge">A.M.C KHATABOOK · Secure Reset</span>
+      <div class="icon" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="10" width="16" height="10" rx="2.5"></rect>
+          <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+          <path d="M12 14v2.5"></path>
+        </svg>
+      </div>
+      <h1 id="title">Reset your password</h1>
+      <p id="subtitle">Opening the A.M.C KHATABOOK app to finish your password reset…</p>
+      <div class="actions">
+        <a id="open-app" class="btn primary" href="amckhatabook://reset-password">Open in A.M.C KHATABOOK app</a>
+        <a id="open-web" class="btn secondary" href="/app/">Continue in browser</a>
+      </div>
+      <p class="hint">If the app does not open automatically, tap “Open in A.M.C KHATABOOK app”.</p>
+    </main>
+    <footer>
+      <strong>A.M.C KHATABOOK</strong> (AMC Khata Book) · © 2026 CHAUDHARI AKBARALI MAHAMMADBHAI
+    </footer>
+    <script>
+      (function () {
+        var search = window.location.search || "";
+        var hash = window.location.hash || "";
+        var params = new URLSearchParams(search.replace(/^\?/, "") + "&" + hash.replace(/^#/, ""));
+        var hasTokens = Boolean(
+          params.get("access_token") || params.get("token_hash") || params.get("code") || params.get("error")
+        );
+        var appUrl = "amckhatabook://reset-password" + search + hash;
+        var webUrl = "/app/" + search + hash;
+        var appLink = document.getElementById("open-app");
+        var webLink = document.getElementById("open-web");
+        var title = document.getElementById("title");
+        var subtitle = document.getElementById("subtitle");
+
+        appLink.setAttribute("href", appUrl);
+        webLink.setAttribute("href", webUrl);
+        if (!hasTokens) {
+          title.textContent = "Reset link incomplete";
+          subtitle.textContent =
+            "This page needs the reset link from your e-mail. Request a new reset email from the app or the web app.";
+        }
+
+        // Try the custom scheme first so the app opens even without App Links.
+        var attempted = Boolean(window.sessionStorage && sessionStorage.getItem("amc_reset_attempt"));
+        try {
+          if (window.sessionStorage) sessionStorage.setItem("amc_reset_attempt", "1");
+        } catch (e) {}
+        if (!attempted) {
+          window.setTimeout(function () {
+            try {
+              window.location.href = appUrl;
+            } catch (e) {}
+          }, 250);
+        }
+      })();
+    </script>
+  </body>
+</html>
