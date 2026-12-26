@@ -3,7 +3,7 @@
 # Proprietary and confidential. Unauthorized copying, modification,
 # distribution, or reverse-engineering is strictly prohibited and may
 # result in legal action under applicable copyright and other laws.
-# Contact: chaudhariakbar429@gmail.com | 9724633253
+# Contact: chaudhariakbar429@gmail.com
 
 User-agent: *
 Allow: /

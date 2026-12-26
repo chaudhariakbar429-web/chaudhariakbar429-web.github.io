@@ -4,7 +4,7 @@
  * Proprietary and confidential. Unauthorized copying, modification,
  * distribution, or reverse-engineering is strictly prohibited and may
  * result in legal action under applicable copyright and other laws.
- * Contact: chaudhariakbar429@gmail.com | 9724633253
+ * Contact: chaudhariakbar429@gmail.com
  *
  * Interactive demo (in-memory sample data only): hero totals, recent ledger,
  * expense breakdown, 3-step AI assistant demo, auto-debit reminder demo,
