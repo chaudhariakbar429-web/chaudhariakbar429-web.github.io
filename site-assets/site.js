@@ -43,7 +43,33 @@
         hero_badge: 'Smart Wealth & Expense Tracker · Free Demo Mode',
         hero_title_1: 'Your Money.', hero_title_2: 'One Clean Khatabook.',
         hero_desc: 'A single dark-mode command center uniting <strong class="text-white">Cash in Hand</strong>, <strong class="text-white">Bank Accounts</strong>, <strong class="text-white">Investments</strong>, and <strong class="text-white">Expenses</strong> — with EMI &amp; SIP auto-debit reminders, clean ledgers, and a built-in AI assistant.',
-        features_heading: 'Everything you need to <span class="text-gradient-gold">master your money</span>'
+        features_heading: 'Everything you need to <span class="text-gradient-gold">master your money</span>',
+        nav_iphone: 'iPhone / Safari Guide',
+        ios_hero_link: 'On iPhone? See the Safari step-by-step guide →',
+        ios_badge: 'iPhone · iPad · Safari',
+        ios_title: 'How to Download on iPhone (Safari)',
+        ios_desc: 'The Android APK works only on Android phones. On iPhone and iPad, A.M.C KHATABOOK runs as a full-screen Web App — open it in Safari and add it to your Home Screen in 4 easy steps. No App Store needed.',
+        ios_note: '<strong class="text-white">Note:</strong> iPhone cannot install .apk files. Safari\'s <strong class="text-white">Add to Home Screen</strong> creates an app icon that opens A.M.C KHATABOOK full-screen, just like a normal app.',
+        ios_guide_btn: 'Step-by-Step Guide',
+        ios_step1_title: 'Open Safari',
+        ios_step1_desc: 'Open the <strong class="text-white">Safari</strong> browser on your iPhone and go to <code class="text-sky-300 break-all">chaudhariakbar429-web.github.io/app/</code>',
+        ios_step2_title: 'Tap Share',
+        ios_step2_desc: 'Tap the <strong class="text-white">Share</strong> icon (a square with an upward arrow ↑) in the bottom toolbar. On iPad it is at the top-right.',
+        ios_step3_title: 'Add to Home Screen',
+        ios_step3_desc: 'Scroll down the Share menu and tap <strong class="text-white">Add to Home Screen</strong>. If you do not see it, tap <strong class="text-white">Edit Actions…</strong> at the bottom first.',
+        ios_step4_title: 'Tap Add & Open',
+        ios_step4_desc: 'Tap <strong class="text-white">Add</strong> at the top-right. The A.M.C KHATABOOK icon appears on your Home Screen — open it full-screen and sign in with email &amp; password or Demo Mode.',
+        ios_tip: 'Works on iOS 15 and later (iPhone &amp; iPad). Only Safari can add the app icon to the Home Screen on iPhone.',
+        ios_modal_title: 'iPhone Safari Install Guide',
+        ios_modal_note: 'iPhone cannot install the Android APK (.apk). In Safari, use <strong class="text-white">Add to Home Screen</strong> to install A.M.C KHATABOOK as a full-screen app icon — no App Store needed.',
+        ios_m1: 'Use an iPhone or iPad and open the built-in <strong class="text-white">Safari</strong> browser (on iPhone, only Safari can add app icons to the Home Screen).',
+        ios_m2: 'In Safari, open <code class="text-sky-300 break-all">https://chaudhariakbar429-web.github.io/app/</code> — the app loads instantly, no download needed.',
+        ios_m3: 'Tap the <strong class="text-white">Share</strong> button (a square with an up arrow ↑) in the bottom toolbar. On iPad, tap Share at the top-right.',
+        ios_m4: 'Scroll down the Share sheet and tap <strong class="text-white">Add to Home Screen</strong>. If you do not see it, tap <strong class="text-white">Edit Actions…</strong> at the bottom and enable it.',
+        ios_m5: 'Keep the name <strong class="text-white">A.M.C KHATABOOK</strong> (or type any name) and tap <strong class="text-white">Add</strong> at the top-right.',
+        ios_m6: 'Go back to your Home Screen and tap the new <strong class="text-white">A.M.C KHATABOOK</strong> icon — it opens full-screen like a native app.',
+        ios_m7: 'Sign in with your email &amp; password, or explore in free <strong class="text-white">Demo Mode</strong>. Your data stays saved on the device.',
+        ios_modal_copy: 'Copy App Link'
       },
       hi: {
         nav_features: 'फ़ीचर्स', nav_screens: 'प्रीव्यू', nav_how: 'कैसे काम करता है', nav_faq: 'सवाल-जवाब', nav_contact: 'संपर्क',
@@ -51,7 +77,33 @@
         hero_badge: 'स्मार्ट वेल्थ और खर्च ट्रैकर · फ़्री डेमो मोड',
         hero_title_1: 'आपका पैसा।', hero_title_2: 'एक साफ़ खाता-बुक।',
         hero_desc: '<strong class="text-white">कैश इन हैंड</strong>, <strong class="text-white">बैंक अकाउंट</strong>, <strong class="text-white">निवेश</strong> और <strong class="text-white">खर्च</strong> — सब कुछ एक डार्क डैशबोर्ड में, EMI व SIP ऑटो-डेबिट रिमाइंडर और AI असिस्टेंट के साथ।',
-        features_heading: 'अपने पैसे को संभालने के लिए <span class="text-gradient-gold">सब कुछ एक जगह</span>'
+        features_heading: 'अपने पैसे को संभालने के लिए <span class="text-gradient-gold">सब कुछ एक जगह</span>',
+        nav_iphone: 'iPhone / Safari गाइड',
+        ios_hero_link: 'iPhone पर हैं? Safari स्टेप-बाय-स्टेप गाइड देखें →',
+        ios_badge: 'iPhone · iPad · Safari',
+        ios_title: 'iPhone (Safari) पर डाउनलोड कैसे करें',
+        ios_desc: 'Android APK सिर्फ़ Android फ़ोन पर चलता है। iPhone और iPad पर A.M.C KHATABOOK एक फुल-स्क्रीन Web App की तरह चलता है — Safari में खोलें और 4 आसान स्टेप्स में Home Screen पर जोड़ लें। App Store की ज़रूरत नहीं।',
+        ios_note: '<strong class="text-white">ध्यान दें:</strong> iPhone पर .apk फ़ाइल इंस्टॉल नहीं होती। Safari का <strong class="text-white">Add to Home Screen</strong> ऐप आइकन बनाता है जो A.M.C KHATABOOK को नॉर्मल ऐप की तरह फुल-स्क्रीन खोलता है।',
+        ios_guide_btn: 'स्टेप-बाय-स्टेप गाइड',
+        ios_step1_title: 'Safari खोलें',
+        ios_step1_desc: 'iPhone पर <strong class="text-white">Safari</strong> ब्राउज़र खोलें और <code class="text-sky-300 break-all">chaudhariakbar429-web.github.io/app/</code> पर जाएँ',
+        ios_step2_title: 'Share दबाएँ',
+        ios_step2_desc: 'नीचे टूलबार में <strong class="text-white">Share</strong> आइकन (ऊपर तीर वाला चौकोर ↑) दबाएँ। iPad में यह ऊपर दाईं तरफ़ होता है।',
+        ios_step3_title: 'Add to Home Screen चुनें',
+        ios_step3_desc: 'Share मेन्यू को नीचे स्क्रॉल करें और <strong class="text-white">Add to Home Screen</strong> दबाएँ। अगर न दिखे तो पहले नीचे <strong class="text-white">Edit Actions…</strong> दबाएँ।',
+        ios_step4_title: 'Add दबाएँ और खोलें',
+        ios_step4_desc: 'ऊपर दाईं तरफ़ <strong class="text-white">Add</strong> दबाएँ। A.M.C KHATABOOK आइकन Home Screen पर आ जाएगा — इसे खोलकर email &amp; password से साइन इन करें या Demo Mode चुनें।',
+        ios_tip: 'iOS 15 और उससे नए वर्ज़न (iPhone और iPad) पर काम करता है। iPhone पर Home Screen पर ऐप आइकन सिर्फ़ Safari से ही जुड़ता है।',
+        ios_modal_title: 'iPhone Safari इंस्टॉल गाइड',
+        ios_modal_note: 'iPhone पर Android APK (.apk) इंस्टॉल नहीं हो सकता। Safari में <strong class="text-white">Add to Home Screen</strong> से A.M.C KHATABOOK को फुल-स्क्रीन ऐप आइकन की तरह जोड़ें — App Store की ज़रूरत नहीं।',
+        ios_m1: 'iPhone या iPad पर बिल्ट-इन <strong class="text-white">Safari</strong> ब्राउज़र खोलें (iPhone पर Home Screen पर ऐप आइकन सिर्फ़ Safari से जुड़ता है)।',
+        ios_m2: 'Safari में <code class="text-sky-300 break-all">https://chaudhariakbar429-web.github.io/app/</code> खोलें — ऐप तुरंत लोड होगा, कोई डाउनलोड नहीं करना।',
+        ios_m3: 'नीचे टूलबार में <strong class="text-white">Share</strong> बटन (ऊपर तीर वाला चौकोर ↑) दबाएँ। iPad में Share ऊपर दाईं तरफ़ होता है।',
+        ios_m4: 'Share शीट को नीचे स्क्रॉल करें और <strong class="text-white">Add to Home Screen</strong> दबाएँ। अगर न दिखे तो नीचे <strong class="text-white">Edit Actions…</strong> दबाकर उसे चालू करें।',
+        ios_m5: 'नाम <strong class="text-white">A.M.C KHATABOOK</strong> रहने दें (या कोई भी नाम लिखें) और ऊपर दाईं तरफ़ <strong class="text-white">Add</strong> दबाएँ।',
+        ios_m6: 'Home Screen पर वापस जाएँ और नया <strong class="text-white">A.M.C KHATABOOK</strong> आइकन दबाएँ — यह नॉर्मल ऐप की तरह फुल-स्क्रीन खुलेगा।',
+        ios_m7: 'email &amp; password से साइन इन करें या फ़्री <strong class="text-white">Demo Mode</strong> में देखें। आपका डेटा डिवाइस पर सेव रहता है।',
+        ios_modal_copy: 'ऐप लिंक कॉपी करें'
       },
       gu: {
         nav_features: 'ફીચર્સ', nav_screens: 'પ્રીવ્યૂ', nav_how: 'કેવી રીતે કામ કરે છે', nav_faq: 'પ્રશ્નો', nav_contact: 'સંપર્ક',
@@ -59,7 +111,33 @@
         hero_badge: 'સ્માર્ટ વેલ્થ અને ખર્ચ ટ્રેકર · ફ્રી ડેમો મોડ',
         hero_title_1: 'તમારા પૈસા.', hero_title_2: 'એક સાફ ખાતાબુક.',
         hero_desc: '<strong class="text-white">કેશ ઇન હેન્ડ</strong>, <strong class="text-white">બેંક એકાઉન્ટ</strong>, <strong class="text-white">રોકાણ</strong> અને <strong class="text-white">ખર્ચ</strong> — બધું એક જ ડાર્ક ડેશબોર્ડમાં, EMI અને SIP ઓટો-ડેબિટ રિમાઇન્ડર અને AI આસિસ્ટન્ટ સાથે.',
-        features_heading: 'તમારા પૈસાનું સંચાલન કરવા <span class="text-gradient-gold">બધું એક જ જગ્યાએ</span>'
+        features_heading: 'તમારા પૈસાનું સંચાલન કરવા <span class="text-gradient-gold">બધું એક જ જગ્યાએ</span>',
+        nav_iphone: 'iPhone / Safari ગાઇડ',
+        ios_hero_link: 'iPhone પર છો? Safari સ્ટેપ-બાય-સ્ટેપ ગાઇડ જુઓ →',
+        ios_badge: 'iPhone · iPad · Safari',
+        ios_title: 'iPhone (Safari) પર ડાઉનલોડ કેવી રીતે કરવું',
+        ios_desc: 'Android APK ફક્ત Android ફોન પર જ ચાલે છે. iPhone અને iPad પર A.M.C KHATABOOK ફુલ-સ્ક્રીન Web App તરીકે ચાલે છે — Safari માં ખોલો અને 4 સહેલા સ્ટેપ્સમાં Home Screen પર ઉમેરો. App Store ની જરૂર નથી.',
+        ios_note: '<strong class="text-white">નોંધ:</strong> iPhone પર .apk ફાઇલ ઇન્સ્ટોલ થતી નથી. Safari નું <strong class="text-white">Add to Home Screen</strong> એપ આઇકન બનાવે છે જે A.M.C KHATABOOK ને સામાન્ય એપની જેમ ફુલ-સ્ક્રીન ખોલે છે.',
+        ios_guide_btn: 'સ્ટેપ-બાય-સ્ટેપ ગાઇડ',
+        ios_step1_title: 'Safari ખોલો',
+        ios_step1_desc: 'iPhone પર <strong class="text-white">Safari</strong> બ્રાઉઝર ખોલો અને <code class="text-sky-300 break-all">chaudhariakbar429-web.github.io/app/</code> પર જાઓ',
+        ios_step2_title: 'Share દબાવો',
+        ios_step2_desc: 'નીચે ટૂલબારમાં <strong class="text-white">Share</strong> આઇકન (ઉપર તીરવાળો ચોરસ ↑) દબાવો. iPad માં તે ઉપર જમણી બાજુ હોય છે.',
+        ios_step3_title: 'Add to Home Screen પસંદ કરો',
+        ios_step3_desc: 'Share મેનૂને નીચે સ્ક્રોલ કરો અને <strong class="text-white">Add to Home Screen</strong> દબાવો. ન દેખાય તો પહેલા નીચે <strong class="text-white">Edit Actions…</strong> દબાવો.',
+        ios_step4_title: 'Add દબાવો અને ખોલો',
+        ios_step4_desc: 'ઉપર જમણી બાજુ <strong class="text-white">Add</strong> દબાવો. A.M.C KHATABOOK આઇકન Home Screen પર આવી જશે — ખોલીને email &amp; password થી સાઇન ઇન કરો અથવા Demo Mode પસંદ કરો.',
+        ios_tip: 'iOS 15 અને પછીના વર્ઝન (iPhone અને iPad) પર કામ કરે છે. iPhone પર Home Screen પર એપ આઇકન ફક્ત Safari થી જ ઉમેરાય છે.',
+        ios_modal_title: 'iPhone Safari ઇન્સ્ટોલ ગાઇડ',
+        ios_modal_note: 'iPhone પર Android APK (.apk) ઇન્સ્ટોલ થઈ શકતું નથી. Safari માં <strong class="text-white">Add to Home Screen</strong> થી A.M.C KHATABOOK ને ફુલ-સ્ક્રીન એપ આઇકન તરીકે ઉમેરો — App Store ની જરૂર નથી.',
+        ios_m1: 'iPhone અથવા iPad પર બિલ્ટ-ઇન <strong class="text-white">Safari</strong> બ્રાઉઝર ખોલો (iPhone પર Home Screen પર એપ આઇકન ફક્ત Safari થી જ ઉમેરાય છે).',
+        ios_m2: 'Safari માં <code class="text-sky-300 break-all">https://chaudhariakbar429-web.github.io/app/</code> ખોલો — એપ તરત લોડ થશે, કોઈ ડાઉનલોડ કરવાની જરૂર નથી.',
+        ios_m3: 'નીચે ટૂલબારમાં <strong class="text-white">Share</strong> બટન (ઉપર તીરવાળો ચોરસ ↑) દબાવો. iPad માં Share ઉપર જમણી બાજુ હોય છે.',
+        ios_m4: 'Share શીટને નીચે સ્ક્રોલ કરો અને <strong class="text-white">Add to Home Screen</strong> દબાવો. ન દેખાય તો નીચે <strong class="text-white">Edit Actions…</strong> દબાવીને ચાલુ કરો.',
+        ios_m5: 'નામ <strong class="text-white">A.M.C KHATABOOK</strong> રહેવા દો (અથવા કોઈ પણ નામ લખો) અને ઉપર જમણી બાજુ <strong class="text-white">Add</strong> દબાવો.',
+        ios_m6: 'Home Screen પર પાછા જાઓ અને નવો <strong class="text-white">A.M.C KHATABOOK</strong> આઇકન દબાવો — તે સામાન્ય એપની જેમ ફુલ-સ્ક્રીન ખૂલશે.',
+        ios_m7: 'email &amp; password થી સાઇન ઇન કરો અથવા ફ્રી <strong class="text-white">Demo Mode</strong> માં જુઓ. તમારો ડેટા ડિવાઇસ પર સેવ રહે છે.',
+        ios_modal_copy: 'એપ લિંક કોપી કરો'
       }
     };
 
@@ -70,7 +148,11 @@
       },
       {
         q: 'What is the difference between the Web App and the Android APK?',
-        a: 'The Web App runs instantly in any modern browser with zero installation (you can add it to your Chrome home screen). The Android APK (~11 MB, Android 8.0+) gives you a signed, installable native mobile package.'
+        a: 'The Web App runs instantly in any modern browser with zero installation (you can add it to your Chrome home screen, or on iPhone open it in Safari and tap Share → Add to Home Screen). The Android APK (~11 MB, Android 8.0+) gives you a signed, installable native mobile package. On iPhone, the APK cannot be installed — use the Safari Web App instead.'
+      },
+      {
+        q: 'How do I download A.M.C KHATABOOK on iPhone (Safari)?',
+        a: 'On iPhone, open <strong class="text-white">Safari</strong> and go to <code class="text-sky-300 break-all">chaudhariakbar429-web.github.io/app/</code>. Tap the <strong class="text-white">Share</strong> button (square with an up arrow), scroll down and tap <strong class="text-white">Add to Home Screen</strong>, then tap <strong class="text-white">Add</strong>. The A.M.C KHATABOOK icon appears on your Home Screen and opens full-screen like a normal app. The Android APK (.apk) cannot be installed on iPhone.'
       },
       {
         q: 'Where is my data stored?',
@@ -446,6 +528,33 @@
           installModal.classList.add('hidden');
           installModal.classList.remove('flex');
         }
+      });
+
+      // iPhone Safari install modal
+      const iosModal = document.getElementById('iosInstallModal');
+      const iosGuideBtn = document.getElementById('iosGuideBtn');
+      const closeIosModal = () => {
+        if (!iosModal) return;
+        iosModal.classList.add('hidden');
+        iosModal.classList.remove('flex');
+      };
+      if (iosGuideBtn && iosModal) {
+        iosGuideBtn.addEventListener('click', () => {
+          iosModal.classList.remove('hidden');
+          iosModal.classList.add('flex');
+        });
+        const closeIosBtn = document.getElementById('closeIosModalBtn');
+        if (closeIosBtn) closeIosBtn.addEventListener('click', closeIosModal);
+        iosModal.addEventListener('click', (e) => {
+          if (e.target.id === 'iosInstallModal') closeIosModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        closeIosModal();
+        installModal.classList.add('hidden');
+        installModal.classList.remove('flex');
+        closeAiModal();
       });
 
       // Copy buttons
