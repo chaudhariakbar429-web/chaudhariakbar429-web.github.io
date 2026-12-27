@@ -8,7 +8,8 @@
  *
  * Interactive demo (in-memory sample data only): hero totals, recent ledger,
  * expense breakdown, 3-step AI assistant demo, auto-debit reminder demo,
- * 4-tab screen preview + Chart.js charts, FAQ accordion, EN / हिंदी / ગુજરાતી
+ * 4-tab screen preview + Chart.js charts, AI voice Shorts playlist player
+ * (App Screen Shorts + App Facility Shorts), FAQ accordion, EN / हिंदी / ગુજરાતી
  * language switcher, install guide modal, copy-to-clipboard toasts.
  *
  * Loaded as a classic script at the end of <body>, so its DOMContentLoaded
@@ -38,7 +39,7 @@
 
     const translations = {
       en: {
-        nav_features: 'Features', nav_screens: 'Preview', nav_how: 'How it works', nav_faq: 'FAQ', nav_contact: 'Contact',
+        nav_features: 'Features', nav_screens: 'Preview', nav_how: 'How it works', nav_faq: 'FAQ', nav_contact: 'Contact', nav_shorts: 'Shorts',
         btn_open_app: 'Open Web App', btn_download_apk: 'Download Android APK',
         hero_badge: 'Smart Wealth & Expense Tracker · Free Demo Mode',
         hero_title_1: 'Your Money.', hero_title_2: 'One Clean Khatabook.',
@@ -69,10 +70,39 @@
         ios_m5: 'Keep the name <strong class="text-white">A.M.C KHATABOOK</strong> (or type any name) and tap <strong class="text-white">Add</strong> at the top-right.',
         ios_m6: 'Go back to your Home Screen and tap the new <strong class="text-white">A.M.C KHATABOOK</strong> icon — it opens full-screen like a native app.',
         ios_m7: 'Sign in with your email &amp; password, or explore in free <strong class="text-white">Demo Mode</strong>. Your data stays saved on the device.',
-        ios_modal_copy: 'Copy App Link'
+        ios_modal_copy: 'Copy App Link',
+        shorts_eyebrow: 'AI Voice Shorts',
+        shorts_heading: 'Watch the app in <br class="hidden sm:block"><span class="text-gradient-gold">vertical AI-voiced Shorts</span>',
+        shorts_desc: 'Real app screens in 9:16 clips with AI narration and captions. App Screen Shorts tour the core money screens; App Facility Shorts show the smart features in action.',
+        shorts_filter_all: 'All Shorts',
+        shorts_filter_screen: 'App Screen Shorts',
+        shorts_filter_facility: 'App Facility Shorts',
+        shorts_badge_screen: 'App Screen Short',
+        shorts_badge_facility: 'App Facility Short',
+        shorts_voice_badge: 'AI Voice + Captions',
+        shorts_playlist: 'Playlist',
+        shorts_prev: 'Previous',
+        shorts_next: 'Next',
+        shorts_ai_voice: 'AI Voice',
+        shorts_cta_title: 'Try it free — no install',
+        shorts_cta_desc: 'Open the Web App in your browser or download the Android APK.',
+        short_wealth_title: 'Wealth Dashboard',
+        short_wealth_desc: 'Cash, bank, investments and expenses in one clean net-balance view.',
+        short_bank_title: 'Bank & Cash Ledgers',
+        short_bank_desc: 'Every account, every credit and debit, sorted in one tap.',
+        short_invest_title: 'Investments Portfolio',
+        short_invest_desc: 'FD, PPF, mutual funds and LIC with allocation and returns.',
+        short_expense_title: 'Expense Ledger',
+        short_expense_desc: 'Search, filter and understand where every rupee goes.',
+        short_ai_title: 'AI Khata Bot',
+        short_ai_desc: 'Type or say an expense in plain words. The bot saves it in seconds.',
+        short_debit_title: 'Auto-Debit Reminders',
+        short_debit_desc: 'Approve or cancel every EMI and SIP one day before it is due.',
+        short_private_title: 'Private & 15 Languages',
+        short_private_desc: 'On-device storage, offline access, light mode, CSV export, 15 Indian languages.'
       },
       hi: {
-        nav_features: 'फ़ीचर्स', nav_screens: 'प्रीव्यू', nav_how: 'कैसे काम करता है', nav_faq: 'सवाल-जवाब', nav_contact: 'संपर्क',
+        nav_features: 'फ़ीचर्स', nav_screens: 'प्रीव्यू', nav_how: 'कैसे काम करता है', nav_faq: 'सवाल-जवाब', nav_contact: 'संपर्क', nav_shorts: 'शॉर्ट्स',
         btn_open_app: 'वेब ऐप खोलें', btn_download_apk: 'Android APK डाउनलोड करें',
         hero_badge: 'स्मार्ट वेल्थ और खर्च ट्रैकर · फ़्री डेमो मोड',
         hero_title_1: 'आपका पैसा।', hero_title_2: 'एक साफ़ खाता-बुक।',
@@ -103,10 +133,39 @@
         ios_m5: 'नाम <strong class="text-white">A.M.C KHATABOOK</strong> रहने दें (या कोई भी नाम लिखें) और ऊपर दाईं तरफ़ <strong class="text-white">Add</strong> दबाएँ।',
         ios_m6: 'Home Screen पर वापस जाएँ और नया <strong class="text-white">A.M.C KHATABOOK</strong> आइकन दबाएँ — यह नॉर्मल ऐप की तरह फुल-स्क्रीन खुलेगा।',
         ios_m7: 'email &amp; password से साइन इन करें या फ़्री <strong class="text-white">Demo Mode</strong> में देखें। आपका डेटा डिवाइस पर सेव रहता है।',
-        ios_modal_copy: 'ऐप लिंक कॉपी करें'
+        ios_modal_copy: 'ऐप लिंक कॉपी करें',
+        shorts_eyebrow: 'AI वॉइस शॉर्ट्स',
+        shorts_heading: 'ऐप को <br class="hidden sm:block"><span class="text-gradient-gold">वर्टिकल AI वॉइस शॉर्ट्स</span> में देखें',
+        shorts_desc: 'AI नैरेशन और कैप्शन के साथ 9:16 क्लिप में असली ऐप स्क्रीन। App Screen Shorts में मुख्य पैसे वाली स्क्रीन और App Facility Shorts में स्मार्ट फ़ीचर्स दिखते हैं।',
+        shorts_filter_all: 'सभी शॉर्ट्स',
+        shorts_filter_screen: 'App Screen Shorts',
+        shorts_filter_facility: 'App Facility Shorts',
+        shorts_badge_screen: 'App Screen Short',
+        shorts_badge_facility: 'App Facility Short',
+        shorts_voice_badge: 'AI आवाज़ + कैप्शन',
+        shorts_playlist: 'प्लेलिस्ट',
+        shorts_prev: 'पिछला',
+        shorts_next: 'अगला',
+        shorts_ai_voice: 'AI आवाज़',
+        shorts_cta_title: 'मुफ़्त आज़माएँ — इंस्टॉल की ज़रूरत नहीं',
+        shorts_cta_desc: 'ब्राउज़र में Web App खोलें या Android APK डाउनलोड करें।',
+        short_wealth_title: 'वेल्थ डैशबोर्ड',
+        short_wealth_desc: 'कैश, बैंक, निवेश और खर्च — सब एक साफ़ नेट-बैलेंस व्यू में।',
+        short_bank_title: 'बैंक और कैश खाता-बुक',
+        short_bank_desc: 'हर अकाउंट, हर जमा और खर्च — एक टैप में साफ़।',
+        short_invest_title: 'निवेश पोर्टफोलियो',
+        short_invest_desc: 'FD, PPF, म्यूचुअल फंड और LIC — एलोकेशन और रिटर्न के साथ।',
+        short_expense_title: 'खर्च खाता-बुक',
+        short_expense_desc: 'हर रुपये का खर्च सर्च करें, फ़िल्टर करें और समझें।',
+        short_ai_title: 'AI खाता बॉट',
+        short_ai_desc: 'आम शब्दों में खर्च टाइप या बोलें — बॉट सेकंडों में सेव कर देता है।',
+        short_debit_title: 'ऑटो-डेबिट रिमाइंडर',
+        short_debit_desc: 'हर EMI और SIP को देय होने से एक दिन पहले Approve या Cancel करें।',
+        short_private_title: 'प्राइवेट और 15 भाषाएँ',
+        short_private_desc: 'डिवाइस पर स्टोरेज, ऑफ़लाइन एक्सेस, लाइट मोड, CSV एक्सपोर्ट, 15 भारतीय भाषाएँ।'
       },
       gu: {
-        nav_features: 'ફીચર્સ', nav_screens: 'પ્રીવ્યૂ', nav_how: 'કેવી રીતે કામ કરે છે', nav_faq: 'પ્રશ્નો', nav_contact: 'સંપર્ક',
+        nav_features: 'ફીચર્સ', nav_screens: 'પ્રીવ્યૂ', nav_how: 'કેવી રીતે કામ કરે છે', nav_faq: 'પ્રશ્નો', nav_contact: 'સંપર્ક', nav_shorts: 'શોર્ટ્સ',
         btn_open_app: 'વેબ એપ ખોલો', btn_download_apk: 'Android APK ડાઉનલોડ કરો',
         hero_badge: 'સ્માર્ટ વેલ્થ અને ખર્ચ ટ્રેકર · ફ્રી ડેમો મોડ',
         hero_title_1: 'તમારા પૈસા.', hero_title_2: 'એક સાફ ખાતાબુક.',
@@ -137,7 +196,36 @@
         ios_m5: 'નામ <strong class="text-white">A.M.C KHATABOOK</strong> રહેવા દો (અથવા કોઈ પણ નામ લખો) અને ઉપર જમણી બાજુ <strong class="text-white">Add</strong> દબાવો.',
         ios_m6: 'Home Screen પર પાછા જાઓ અને નવો <strong class="text-white">A.M.C KHATABOOK</strong> આઇકન દબાવો — તે સામાન્ય એપની જેમ ફુલ-સ્ક્રીન ખૂલશે.',
         ios_m7: 'email &amp; password થી સાઇન ઇન કરો અથવા ફ્રી <strong class="text-white">Demo Mode</strong> માં જુઓ. તમારો ડેટા ડિવાઇસ પર સેવ રહે છે.',
-        ios_modal_copy: 'એપ લિંક કોપી કરો'
+        ios_modal_copy: 'એપ લિંક કોપી કરો',
+        shorts_eyebrow: 'AI વોઇસ શોર્ટ્સ',
+        shorts_heading: 'એપ જુઓ <br class="hidden sm:block"><span class="text-gradient-gold">વર્ટિકલ AI વોઇસ શોર્ટ્સ</span>માં',
+        shorts_desc: 'AI નેરેશન અને કૅપ્શન સાથે 9:16 ક્લિપમાં અસલ એપ સ્ક્રીન. App Screen Shorts માં મુખ્ય પૈસાની સ્ક્રીન અને App Facility Shorts માં સ્માર્ટ ફીચર્સ દેખાય છે.',
+        shorts_filter_all: 'બધા શોર્ટ્સ',
+        shorts_filter_screen: 'App Screen Shorts',
+        shorts_filter_facility: 'App Facility Shorts',
+        shorts_badge_screen: 'App Screen Short',
+        shorts_badge_facility: 'App Facility Short',
+        shorts_voice_badge: 'AI અવાજ + કૅપ્શન',
+        shorts_playlist: 'પ્લેલિસ્ટ',
+        shorts_prev: 'પાછલું',
+        shorts_next: 'આગળ',
+        shorts_ai_voice: 'AI અવાજ',
+        shorts_cta_title: 'મફત અજમાવો — ઇન્સ્ટોલની જરૂર નથી',
+        shorts_cta_desc: 'બ્રાઉઝરમાં Web App ખોલો અથવા Android APK ડાઉનલોડ કરો.',
+        short_wealth_title: 'વેલ્થ ડેશબોર્ડ',
+        short_wealth_desc: 'કેશ, બેંક, રોકાણ અને ખર્ચ — બધું એક સાફ નેટ-બેલેન્સ વ્યૂમાં.',
+        short_bank_title: 'બેંક અને કેશ ખાતાબુક',
+        short_bank_desc: 'દરેક એકાઉન્ટ, દરેક જમા અને ઉપાડ — એક ટૅપમાં સાફ.',
+        short_invest_title: 'રોકાણ પોર્ટફોલિયો',
+        short_invest_desc: 'FD, PPF, મ્યુચ્યુઅલ ફંડ અને LIC — એલોકેશન અને રિટર્ન સાથે.',
+        short_expense_title: 'ખર્ચ ખાતાબુક',
+        short_expense_desc: 'દરેક રૂપિયાનો ખર્ચ શોધો, ફિલ્ટર કરો અને સમજો.',
+        short_ai_title: 'AI ખાતા બોટ',
+        short_ai_desc: 'સાદા શબ્દોમાં ખર્ચ લખો કે બોલો — બોટ સેકન્ડોમાં સેવ કરે છે.',
+        short_debit_title: 'ઓટો-ડેબિટ રિમાઇન્ડર',
+        short_debit_desc: 'દરેક EMI અને SIP ને ડ્યુ થવાના એક દિવસ પહેલા Approve કે Cancel કરો.',
+        short_private_title: 'પ્રાઇવેટ અને 15 ભાષાઓ',
+        short_private_desc: 'ડિવાઇસ પર સ્ટોરેજ, ઓફલાઇન એક્સેસ, લાઇટ મોડ, CSV એક્સપોર્ટ, 15 ભારતીય ભાષાઓ.'
       }
     };
 
@@ -397,11 +485,136 @@
       document.body.removeChild(ta);
     }
 
+    // ---------- AI Voice Shorts (App Screen Shorts + App Facility Shorts) ----------
+    function initShorts() {
+      const section = document.getElementById('shorts');
+      const video = document.getElementById('shortsPlayer');
+      const cards = Array.from(document.querySelectorAll('.short-card'));
+      if (!section || !video || !cards.length) return;
+
+      const badge = document.getElementById('shortsBadge');
+      const badgeText = document.getElementById('shortsBadgeText');
+      const badgeEp = document.getElementById('shortsBadgeEp');
+      const nowTitle = document.getElementById('shortsNowTitle');
+      const nowDesc = document.getElementById('shortsNowDesc');
+      const filters = Array.from(document.querySelectorAll('.short-filter'));
+      const prevBtn = document.getElementById('shortsPrevBtn');
+      const nextBtn = document.getElementById('shortsNextBtn');
+      let activeId = null;
+
+      const visibleCards = () => cards.filter(c => !c.hidden);
+
+      // Mirror the active card's (already localized) texts into the player panel.
+      function updateNowInfo(card) {
+        const titleKey = card.getAttribute('data-title-key');
+        const descKey = card.getAttribute('data-desc-key');
+        const titleEl = card.querySelector('[data-i18n="' + titleKey + '"]');
+        const descEl = card.querySelector('[data-i18n="' + descKey + '"]');
+        nowTitle.textContent = titleEl ? titleEl.textContent : '';
+        nowDesc.textContent = descEl ? descEl.textContent : '';
+        nowTitle.setAttribute('data-i18n', titleKey);
+        nowDesc.setAttribute('data-i18n', descKey);
+
+        const isScreen = card.getAttribute('data-short-category') === 'screen';
+        const badgeKey = isScreen ? 'shorts_badge_screen' : 'shorts_badge_facility';
+        const cardBadge = card.querySelector('[data-i18n="' + badgeKey + '"]');
+        badgeText.textContent = cardBadge ? cardBadge.textContent : '';
+        badgeText.setAttribute('data-i18n', badgeKey);
+        badgeEp.textContent = card.getAttribute('data-short-ep') || '';
+        badge.className = isScreen
+          ? 'rounded-full border border-gold/25 bg-gold/15 px-2.5 py-0.5 text-gold-light'
+          : 'rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-emerald-300';
+      }
+
+      function loadClip(card, autoplay) {
+        if (!card) return;
+        const id = card.getAttribute('data-short-id');
+        activeId = id;
+        cards.forEach(c => c.setAttribute('aria-pressed', c === card ? 'true' : 'false'));
+        updateNowInfo(card);
+
+        if (video.getAttribute('data-clip-id') !== id) {
+          video.pause();
+          video.setAttribute('data-clip-id', id);
+          const src = card.getAttribute('data-short-src');
+          const poster = card.getAttribute('data-short-poster');
+          const vtt = card.getAttribute('data-short-vtt');
+          if (poster) video.setAttribute('poster', poster);
+          video.querySelectorAll('track').forEach(t => t.remove());
+          if (vtt) {
+            const track = document.createElement('track');
+            track.kind = 'captions';
+            track.label = 'English captions';
+            track.srclang = 'en';
+            track.src = vtt;
+            video.appendChild(track);
+          }
+          video.setAttribute('src', src);
+          video.load();
+        }
+
+        if (autoplay) {
+          const p = video.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+      }
+
+      function stepClip(dir, autoplay) {
+        const list = visibleCards();
+        if (!list.length) return;
+        let idx = list.findIndex(c => c.getAttribute('data-short-id') === activeId);
+        if (idx < 0) idx = 0;
+        loadClip(list[(idx + dir + list.length) % list.length], autoplay);
+      }
+
+      function setFilter(filter) {
+        filters.forEach(btn => {
+          const on = btn.getAttribute('data-short-filter') === filter;
+          btn.classList.toggle('bg-gold', on);
+          btn.classList.toggle('text-[#070B14]', on);
+          btn.classList.toggle('text-slate-300', !on);
+          btn.classList.toggle('hover:text-white', !on);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        cards.forEach(card => {
+          card.hidden = !(filter === 'all' || card.getAttribute('data-short-category') === filter);
+        });
+        const current = cards.find(c => c.getAttribute('data-short-id') === activeId);
+        if (!current || current.hidden) {
+          const first = visibleCards()[0];
+          if (first) loadClip(first, false);
+        }
+      }
+
+      cards.forEach(card => {
+        card.addEventListener('click', () => loadClip(card, true));
+      });
+      filters.forEach(btn => {
+        btn.addEventListener('click', () => setFilter(btn.getAttribute('data-short-filter') || 'all'));
+      });
+      if (prevBtn) prevBtn.addEventListener('click', () => stepClip(-1, true));
+      if (nextBtn) nextBtn.addEventListener('click', () => stepClip(1, true));
+      video.addEventListener('ended', () => stepClip(1, true));
+
+      // Save battery/bandwidth: pause when the section scrolls out of view.
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting && !video.paused) video.pause();
+          });
+        }, { threshold: 0.08 });
+        io.observe(section);
+      }
+
+      setFilter('all');
+    }
+
     // ---------- Event Listeners ----------
     document.addEventListener('DOMContentLoaded', () => {
       renderFaq();
       renderAll();
       initCharts();
+      initShorts();
 
       // Restore saved lang
       try {

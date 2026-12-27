@@ -111,6 +111,43 @@
     .pulse-dot {
       animation: pulseDot 2s ease-in-out infinite;
     }
+    /* AI Voice Shorts player + playlist */
+    .short-card {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .short-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(229, 193, 112, 0.35);
+    }
+    .short-card[aria-pressed="true"] {
+      border-color: rgba(229, 193, 112, 0.6);
+      background: linear-gradient(180deg, rgba(229, 193, 112, 0.13) 0%, rgba(10, 15, 30, 0.78) 100%);
+      box-shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.8), 0 0 34px -14px rgba(229, 193, 112, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .short-card[aria-pressed="true"] .short-play {
+      background: #E5C170;
+      color: #070B14;
+    }
+    .short-card[hidden] {
+      display: none !important;
+    }
+    .short-card .short-play {
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .short-card:hover .short-play {
+      transform: scale(1.06);
+    }
+    .short-player-shell {
+      box-shadow: 0 26px 70px -22px rgba(0, 0, 0, 0.85), 0 0 54px -24px rgba(229, 193, 112, 0.45);
+    }
+    #shortsPlayer {
+      aspect-ratio: 9 / 16;
+      background: #000;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .short-card { transition: none; }
+      .short-card:hover { transform: none; }
+    }
   </style>
 <body class="antialiased selection:bg-gold/30 selection:text-gold-light">
 
@@ -137,9 +174,10 @@
       </a>
 
       <!-- Desktop Nav -->
-      <nav class="hidden lg:flex items-center gap-7 text-sm text-slate-300 font-medium">
+      <nav class="hidden lg:flex items-center gap-4 xl:gap-7 text-sm text-slate-300 font-medium">
         <a href="#features" class="hover:text-white transition-colors" data-i18n="nav_features">Features</a>
         <a href="#screens" class="hover:text-white transition-colors" data-i18n="nav_screens">Preview</a>
+        <a href="#shorts" class="hover:text-white transition-colors" data-i18n="nav_shorts">Shorts</a>
         <a href="#how" class="hover:text-white transition-colors" data-i18n="nav_how">How it works</a>
         <a href="#faq" class="hover:text-white transition-colors" data-i18n="nav_faq">FAQ</a>
         <a href="#contact" class="hover:text-white transition-colors" data-i18n="nav_contact">Contact</a>
@@ -154,7 +192,7 @@
           <button type="button" data-lang="gu" class="lang-btn px-2.5 py-1 rounded-full transition-all text-slate-300 hover:text-white">ગુ</button>
         </div>
 
-        <a href="/download/amc-khatabook.apk" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold text-slate-200 border border-white/15 bg-white/5 hover:bg-white/10 transition-colors">
+        <a href="/download/amc-khatabook.apk" target="_blank" rel="noopener noreferrer" class="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold text-slate-200 border border-white/15 bg-white/5 hover:bg-white/10 transition-colors">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="download" class="lucide lucide-download w-3.5 h-3.5 text-emerald-400"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
           <span>APK</span>
         </a>
@@ -181,6 +219,7 @@
       <div class="flex flex-col space-y-2 text-sm font-medium text-slate-200">
         <a href="#features" class="mobile-nav-link py-1.5 hover:text-gold" data-i18n="nav_features">Features</a>
         <a href="#screens" class="mobile-nav-link py-1.5 hover:text-gold" data-i18n="nav_screens">Preview</a>
+        <a href="#shorts" class="mobile-nav-link py-1.5 hover:text-gold" data-i18n="nav_shorts">Shorts</a>
         <a href="#how" class="mobile-nav-link py-1.5 hover:text-gold" data-i18n="nav_how">How it works</a>
         <a href="#faq" class="mobile-nav-link py-1.5 hover:text-gold" data-i18n="nav_faq">FAQ</a>
         <a href="#contact" class="mobile-nav-link py-1.5 hover:text-gold" data-i18n="nav_contact">Contact</a>
@@ -739,6 +778,188 @@
     </div>
   </section>
 
+  <!-- AI Voice Shorts: App Screen Shorts + App Facility Shorts -->
+  <section id="shorts" class="py-16 sm:py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="space-y-3 max-w-2xl">
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-gold">
+            <span class="inline-block h-1.5 w-1.5 rounded-full bg-rose-400 pulse-dot"></span>
+            <span data-i18n="shorts_eyebrow">AI Voice Shorts</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white" data-i18n="shorts_heading">Watch the app in <br class="hidden sm:block"><span class="text-gradient-gold">vertical AI-voiced Shorts</span></h2>
+          <p class="text-sm sm:text-base text-slate-400 leading-relaxed" data-i18n="shorts_desc">Real app screens in 9:16 clips with AI narration and captions. App Screen Shorts tour the core money screens; App Facility Shorts show the smart features in action.</p>
+        </div>
+
+        <!-- Category filter -->
+        <div class="flex flex-wrap gap-2 p-1.5 rounded-2xl glass self-start lg:self-auto" role="group" aria-label="Short clip categories">
+          <button type="button" class="short-filter px-3.5 py-2 rounded-xl text-xs font-semibold transition-all bg-gold text-[#070B14]" data-short-filter="all" aria-pressed="true"><span data-i18n="shorts_filter_all">All Shorts</span><span class="ml-1 opacity-70">7</span></button>
+          <button type="button" class="short-filter px-3.5 py-2 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:text-white" data-short-filter="screen" aria-pressed="false"><span data-i18n="shorts_filter_screen">App Screen Shorts</span><span class="ml-1 opacity-70">4</span></button>
+          <button type="button" class="short-filter px-3.5 py-2 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:text-white" data-short-filter="facility" aria-pressed="false"><span data-i18n="shorts_filter_facility">App Facility Shorts</span><span class="ml-1 opacity-70">3</span></button>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 xl:gap-8 items-start">
+        <!-- Featured vertical player -->
+        <div class="lg:col-span-5">
+          <div class="glass rounded-[32px] p-4 sm:p-6 border border-gold/20 relative overflow-hidden">
+            <div class="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-gold/10 blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+
+            <div class="relative mx-auto w-full max-w-[300px] sm:max-w-[330px]">
+              <div class="short-player-shell overflow-hidden rounded-[28px] border border-white/10 bg-black aspect-[9/16]">
+                <video id="shortsPlayer" class="block h-full w-full object-cover" controls playsinline preload="metadata" poster="/site-assets/shorts/screen-wealth-dashboard.jpg" width="1080" height="1920">
+                  Your browser does not support HTML5 video.
+                </video>
+              </div>
+            </div>
+
+            <div class="relative mt-5 space-y-2 text-center">
+              <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold">
+                <span id="shortsBadge" class="rounded-full border border-gold/25 bg-gold/15 px-2.5 py-0.5 text-gold-light"><span id="shortsBadgeText" data-i18n="shorts_badge_screen">App Screen Short</span> · Ep <span id="shortsBadgeEp">01</span></span>
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-emerald-300"><span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 pulse-dot"></span><span data-i18n="shorts_voice_badge">AI Voice + Captions</span></span>
+              </div>
+              <h3 id="shortsNowTitle" class="text-lg sm:text-xl font-bold text-white" data-i18n="short_wealth_title">Wealth Dashboard</h3>
+              <p id="shortsNowDesc" class="mx-auto max-w-md text-xs sm:text-sm leading-relaxed text-slate-400" data-i18n="short_wealth_desc">Cash, bank, investments and expenses in one clean net-balance view.</p>
+              <div class="flex items-center justify-center gap-2.5 pt-2">
+                <button type="button" id="shortsPrevBtn" aria-label="Previous short" class="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-200 transition-colors hover:bg-white/10">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5"><path d="m15 18-6-6 6-6"></path></svg>
+                  <span data-i18n="shorts_prev">Previous</span>
+                </button>
+                <button type="button" id="shortsNextBtn" aria-label="Next short" class="inline-flex items-center gap-1 rounded-full border border-gold/30 bg-gold/15 px-4 py-2 text-xs font-semibold text-gold-light transition-colors hover:bg-gold/25">
+                  <span data-i18n="shorts_next">Next</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5"><path d="m9 18 6-6-6-6"></path></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Playlist -->
+        <div class="lg:col-span-7">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-slate-400" data-i18n="shorts_playlist">Playlist</span>
+            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-300/90"><span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"></span><span data-i18n="shorts_voice_badge">AI Voice + Captions</span></span>
+          </div>
+
+          <div id="shortsGrid" class="grid sm:grid-cols-2 gap-3">
+            <!-- Screen Short 01 -->
+            <button type="button" class="short-card glass rounded-2xl p-3 flex items-center gap-3.5 text-left border border-white/10 w-full" data-short-id="screen-wealth-dashboard" data-short-category="screen" data-short-ep="01" data-short-src="/site-assets/shorts/screen-wealth-dashboard.mp4" data-short-poster="/site-assets/shorts/screen-wealth-dashboard.jpg" data-short-vtt="/site-assets/shorts/screen-wealth-dashboard.vtt" data-title-key="short_wealth_title" data-desc-key="short_wealth_desc" aria-pressed="true">
+              <span class="relative block w-[58px] shrink-0 overflow-hidden rounded-xl border border-white/10 bg-black aspect-[9/16]">
+                <img src="/site-assets/shorts/screen-wealth-dashboard.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="" class="h-full w-full object-cover">
+                <span class="short-play absolute inset-0 m-auto flex h-7 w-7 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="h-3.5 w-3.5 translate-x-[1px]"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"></path></svg></span>
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-gold"><span class="inline-block h-1.5 w-1.5 rounded-full bg-gold"></span><span data-i18n="shorts_badge_screen">App Screen Short</span><span class="text-slate-500">· Ep 01</span></span>
+                <span class="mt-1 block truncate text-sm font-bold text-white" data-i18n="short_wealth_title">Wealth Dashboard</span>
+                <span class="mt-0.5 block text-xs leading-snug text-slate-400 line-clamp-2" data-i18n="short_wealth_desc">Cash, bank, investments and expenses in one clean net-balance view.</span>
+                <span class="mt-1.5 inline-flex items-center gap-1.5 text-[10px] font-medium text-emerald-300/90"><span class="inline-flex items-center gap-1"><span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"></span><span data-i18n="shorts_ai_voice">AI Voice</span></span><span class="text-slate-500">· 0:22</span></span>
+              </span>
+            </button>
+
+            <!-- Screen Short 02 -->
+            <button type="button" class="short-card glass rounded-2xl p-3 flex items-center gap-3.5 text-left border border-white/10 w-full" data-short-id="screen-bank-ledgers" data-short-category="screen" data-short-ep="02" data-short-src="/site-assets/shorts/screen-bank-ledgers.mp4" data-short-poster="/site-assets/shorts/screen-bank-ledgers.jpg" data-short-vtt="/site-assets/shorts/screen-bank-ledgers.vtt" data-title-key="short_bank_title" data-desc-key="short_bank_desc" aria-pressed="false">
+              <span class="relative block w-[58px] shrink-0 overflow-hidden rounded-xl border border-white/10 bg-black aspect-[9/16]">
+                <img src="/site-assets/shorts/screen-bank-ledgers.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="" class="h-full w-full object-cover">
+                <span class="short-play absolute inset-0 m-auto flex h-7 w-7 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="h-3.5 w-3.5 translate-x-[1px]"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"></path></svg></span>
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-gold"><span class="inline-block h-1.5 w-1.5 rounded-full bg-gold"></span><span data-i18n="shorts_badge_screen">App Screen Short</span><span class="text-slate-500">· Ep 02</span></span>
+                <span class="mt-1 block truncate text-sm font-bold text-white" data-i18n="short_bank_title">Bank &amp; Cash Ledgers</span>
+                <span class="mt-0.5 block text-xs leading-snug text-slate-400 line-clamp-2" data-i18n="short_bank_desc">Every account, every credit and debit, sorted in one tap.</span>
+                <span class="mt-1.5 inline-flex items-center gap-1.5 text-[10px] font-medium text-emerald-300/90"><span class="inline-flex items-center gap-1"><span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"></span><span data-i18n="shorts_ai_voice">AI Voice</span></span><span class="text-slate-500">· 0:21</span></span>
+              </span>
+            </button>
+
+            <!-- Screen Short 03 -->
+            <button type="button" class="short-card glass rounded-2xl p-3 flex items-center gap-3.5 text-left border border-white/10 w-full" data-short-id="screen-investments" data-short-category="screen" data-short-ep="03" data-short-src="/site-assets/shorts/screen-investments.mp4" data-short-poster="/site-assets/shorts/screen-investments.jpg" data-short-vtt="/site-assets/shorts/screen-investments.vtt" data-title-key="short_invest_title" data-desc-key="short_invest_desc" aria-pressed="false">
+              <span class="relative block w-[58px] shrink-0 overflow-hidden rounded-xl border border-white/10 bg-black aspect-[9/16]">
+                <img src="/site-assets/shorts/screen-investments.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="" class="h-full w-full object-cover">
+                <span class="short-play absolute inset-0 m-auto flex h-7 w-7 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="h-3.5 w-3.5 translate-x-[1px]"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"></path></svg></span>
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-gold"><span class="inline-block h-1.5 w-1.5 rounded-full bg-gold"></span><span data-i18n="shorts_badge_screen">App Screen Short</span><span class="text-slate-500">· Ep 03</span></span>
+                <span class="mt-1 block truncate text-sm font-bold text-white" data-i18n="short_invest_title">Investments Portfolio</span>
+                <span class="mt-0.5 block text-xs leading-snug text-slate-400 line-clamp-2" data-i18n="short_invest_desc">FD, PPF, mutual funds and LIC with allocation and returns.</span>
+                <span class="mt-1.5 inline-flex items-center gap-1.5 text-[10px] font-medium text-emerald-300/90"><span class="inline-flex items-center gap-1"><span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"></span><span data-i18n="shorts_ai_voice">AI Voice</span></span><span class="text-slate-500">· 0:23</span></span>
+              </span>
+            </button>
+
+            <!-- Screen Short 04 -->
+            <button type="button" class="short-card glass rounded-2xl p-3 flex items-center gap-3.5 text-left border border-white/10 w-full" data-short-id="screen-expense-ledger" data-short-category="screen" data-short-ep="04" data-short-src="/site-assets/shorts/screen-expense-ledger.mp4" data-short-poster="/site-assets/shorts/screen-expense-ledger.jpg" data-short-vtt="/site-assets/shorts/screen-expense-ledger.vtt" data-title-key="short_expense_title" data-desc-key="short_expense_desc" aria-pressed="false">
+              <span class="relative block w-[58px] shrink-0 overflow-hidden rounded-xl border border-white/10 bg-black aspect-[9/16]">
+                <img src="/site-assets/shorts/screen-expense-ledger.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="" class="h-full w-full object-cover">
+                <span class="short-play absolute inset-0 m-auto flex h-7 w-7 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="h-3.5 w-3.5 translate-x-[1px]"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"></path></svg></span>
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-gold"><span class="inline-block h-1.5 w-1.5 rounded-full bg-gold"></span><span data-i18n="shorts_badge_screen">App Screen Short</span><span class="text-slate-500">· Ep 04</span></span>
+                <span class="mt-1 block truncate text-sm font-bold text-white" data-i18n="short_expense_title">Expense Ledger</span>
+                <span class="mt-0.5 block text-xs leading-snug text-slate-400 line-clamp-2" data-i18n="short_expense_desc">Search, filter and understand where every rupee goes.</span>
+                <span class="mt-1.5 inline-flex items-center gap-1.5 text-[10px] font-medium text-emerald-300/90"><span class="inline-flex items-center gap-1"><span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"></span><span data-i18n="shorts_ai_voice">AI Voice</span></span><span class="text-slate-500">· 0:23</span></span>
+              </span>
+            </button>
+
+            <!-- Facility Short 01 -->
+            <button type="button" class="short-card glass rounded-2xl p-3 flex items-center gap-3.5 text-left border border-white/10 w-full" data-short-id="facility-ai-khata-bot" data-short-category="facility" data-short-ep="01" data-short-src="/site-assets/shorts/facility-ai-khata-bot.mp4" data-short-poster="/site-assets/shorts/facility-ai-khata-bot.jpg" data-short-vtt="/site-assets/shorts/facility-ai-khata-bot.vtt" data-title-key="short_ai_title" data-desc-key="short_ai_desc" aria-pressed="false">
+              <span class="relative block w-[58px] shrink-0 overflow-hidden rounded-xl border border-white/10 bg-black aspect-[9/16]">
+                <img src="/site-assets/shorts/facility-ai-khata-bot.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="" class="h-full w-full object-cover">
+                <span class="short-play absolute inset-0 m-auto flex h-7 w-7 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="h-3.5 w-3.5 translate-x-[1px]"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"></path></svg></span>
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-400"><span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"></span><span data-i18n="shorts_badge_facility">App Facility Short</span><span class="text-slate-500">· Ep 01</span></span>
+                <span class="mt-1 block truncate text-sm font-bold text-white" data-i18n="short_ai_title">AI Khata Bot</span>
+                <span class="mt-0.5 block text-xs leading-snug text-slate-400 line-clamp-2" data-i18n="short_ai_desc">Type or say an expense in plain words. The bot saves it in seconds.</span>
+                <span class="mt-1.5 inline-flex items-center gap-1.5 text-[10px] font-medium text-emerald-300/90"><span class="inline-flex items-center gap-1"><span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"></span><span data-i18n="shorts_ai_voice">AI Voice</span></span><span class="text-slate-500">· 0:21</span></span>
+              </span>
+            </button>
+
+            <!-- Facility Short 02 -->
+            <button type="button" class="short-card glass rounded-2xl p-3 flex items-center gap-3.5 text-left border border-white/10 w-full" data-short-id="facility-auto-debit" data-short-category="facility" data-short-ep="02" data-short-src="/site-assets/shorts/facility-auto-debit.mp4" data-short-poster="/site-assets/shorts/facility-auto-debit.jpg" data-short-vtt="/site-assets/shorts/facility-auto-debit.vtt" data-title-key="short_debit_title" data-desc-key="short_debit_desc" aria-pressed="false">
+              <span class="relative block w-[58px] shrink-0 overflow-hidden rounded-xl border border-white/10 bg-black aspect-[9/16]">
+                <img src="/site-assets/shorts/facility-auto-debit.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="" class="h-full w-full object-cover">
+                <span class="short-play absolute inset-0 m-auto flex h-7 w-7 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="h-3.5 w-3.5 translate-x-[1px]"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"></path></svg></span>
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-400"><span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"></span><span data-i18n="shorts_badge_facility">App Facility Short</span><span class="text-slate-500">· Ep 02</span></span>
+                <span class="mt-1 block truncate text-sm font-bold text-white" data-i18n="short_debit_title">Auto-Debit Reminders</span>
+                <span class="mt-0.5 block text-xs leading-snug text-slate-400 line-clamp-2" data-i18n="short_debit_desc">Approve or cancel every EMI and SIP one day before it is due.</span>
+                <span class="mt-1.5 inline-flex items-center gap-1.5 text-[10px] font-medium text-emerald-300/90"><span class="inline-flex items-center gap-1"><span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"></span><span data-i18n="shorts_ai_voice">AI Voice</span></span><span class="text-slate-500">· 0:22</span></span>
+              </span>
+            </button>
+
+            <!-- Facility Short 03 -->
+            <button type="button" class="short-card glass rounded-2xl p-3 flex items-center gap-3.5 text-left border border-white/10 w-full" data-short-id="facility-private-multilingual" data-short-category="facility" data-short-ep="03" data-short-src="/site-assets/shorts/facility-private-multilingual.mp4" data-short-poster="/site-assets/shorts/facility-private-multilingual.jpg" data-short-vtt="/site-assets/shorts/facility-private-multilingual.vtt" data-title-key="short_private_title" data-desc-key="short_private_desc" aria-pressed="false">
+              <span class="relative block w-[58px] shrink-0 overflow-hidden rounded-xl border border-white/10 bg-black aspect-[9/16]">
+                <img src="/site-assets/shorts/facility-private-multilingual.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="" class="h-full w-full object-cover">
+                <span class="short-play absolute inset-0 m-auto flex h-7 w-7 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="h-3.5 w-3.5 translate-x-[1px]"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"></path></svg></span>
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-400"><span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"></span><span data-i18n="shorts_badge_facility">App Facility Short</span><span class="text-slate-500">· Ep 03</span></span>
+                <span class="mt-1 block truncate text-sm font-bold text-white" data-i18n="short_private_title">Private &amp; 15 Languages</span>
+                <span class="mt-0.5 block text-xs leading-snug text-slate-400 line-clamp-2" data-i18n="short_private_desc">On-device storage, offline access, light mode, CSV export, 15 Indian languages.</span>
+                <span class="mt-1.5 inline-flex items-center gap-1.5 text-[10px] font-medium text-emerald-300/90"><span class="inline-flex items-center gap-1"><span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"></span><span data-i18n="shorts_ai_voice">AI Voice</span></span><span class="text-slate-500">· 0:23</span></span>
+              </span>
+            </button>
+
+            <!-- CTA tile balances the 2-column playlist grid -->
+            <a href="/app" target="_blank" rel="noopener noreferrer" class="glass glass-hover relative flex flex-col justify-between overflow-hidden rounded-2xl border border-gold/25 p-4">
+              <span class="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-gold/15 blur-2xl pointer-events-none"></span>
+              <span class="relative block">
+                <span class="block text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-400">A.M.C KHATABOOK</span>
+                <span class="mt-1 block text-sm font-bold text-white" data-i18n="shorts_cta_title">Try it free — no install</span>
+                <span class="mt-1 block text-xs leading-snug text-slate-400" data-i18n="shorts_cta_desc">Open the Web App in your browser or download the Android APK.</span>
+              </span>
+              <span class="relative mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-gold-light">
+                <span data-i18n="btn_open_app">Open Web App</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- How It Works -->
   <section id="how" class="py-16 sm:py-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1045,6 +1266,7 @@
           <a href="#top" class="hover:text-white transition-colors">Home</a>
           <a href="#features" class="hover:text-white transition-colors">Features</a>
           <a href="#screens" class="hover:text-white transition-colors">Preview</a>
+          <a href="#shorts" class="hover:text-white transition-colors" data-i18n="nav_shorts">Shorts</a>
           <a href="#download" class="hover:text-white transition-colors">Download</a>
           <a href="#iphone-guide" class="hover:text-white transition-colors">iPhone Guide</a>
           <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
