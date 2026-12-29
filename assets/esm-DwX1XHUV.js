@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/web-DJ1xrIVX.js","assets/main-BX0b2-qC.js","assets/index-CTecWfjR.js","assets/main-CPKOEQJ6.css"])))=>i.map(i=>d[i]);
+import{r as o,_ as i}from"./main-BX0b2-qC.js";import"./index-CTecWfjR.js";const r=o("SpeechRecognition",{web:()=>i(()=>import("./web-DJ1xrIVX.js"),__vite__mapDeps([0,1,2,3])).then(e=>new e.SpeechRecognitionWeb)});export{r as SpeechRecognition};
