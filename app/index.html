@@ -28,7 +28,7 @@
       name="rights"
       content="Unauthorized copying, modification, distribution, or reverse-engineering is strictly prohibited and may result in legal action."
     />
-    <meta name="theme-color" content="#070B19" />
+    <meta name="theme-color" content="#F8FAFC" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -40,16 +40,17 @@
       // Apply the saved theme before first paint to avoid a flash of the wrong theme.
       try {
         var saved = localStorage.getItem('teal_khata_theme');
-        // The fintech dashboard is dark-first; only an explicit light choice opts out.
-        var dark = saved !== 'light';
+        // Light is the default theme (the home dashboard is always light);
+        // only an explicit dark choice opts the rest of the app into dark mode.
+        var dark = saved === 'dark';
         if (dark) document.documentElement.classList.add('dark');
       } catch (error) {
         /* localStorage can be unavailable in private/sandboxed contexts. */
       }
     </script>
-    <script type="module" crossorigin src="/assets/main-Btf4-hlU.js"></script>
+    <script type="module" crossorigin src="/assets/main-Bcrcu9Dx.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/index-CTecWfjR.js">
-    <link rel="stylesheet" crossorigin href="/assets/main-BuTHDmmj.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-Baj7rm4n.css">
   </head>
   <body>
     <div id="root"></div>
